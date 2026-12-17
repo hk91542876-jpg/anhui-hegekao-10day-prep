@@ -14,3 +14,9 @@
 ## 说明
 
 单个 HTML 文件，无需安装任何东西。内容仅供复习参考，以安徽省教育考试院公布的最新考试说明为准。
+
+## 加强版（2026-12-17 更新，零基础 18 天：12/18–1/4）
+
+- 版本一（Muse 加强版）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/1/
+- 版本二（Gemini 加强版）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/2/
+- 原版（10 天冲刺）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/

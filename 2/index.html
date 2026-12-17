@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027安徽合格考 · 零基础打底+10天冲刺保过手册（香港学生专版）</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+    --text: #0f172a; --text-muted: #475569; --text-subtle: #64748b;
+    --border: #e2e8f0; --border-strong: #cbd5e1;
+    --primary: #1d4ed8; --primary-hover: #1e40af; --primary-soft: #eff6ff; --primary-border: #bfdbfe;
+    --success: #059669; --success-soft: #ecfdf5;
+    --warn: #d97706; --warn-soft: #fffbeb;
+    --danger: #dc2626; --danger-soft: #fef2f2;
+    --radius: 14px; --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+    --shadow: 0 4px 16px rgba(15,23,42,0.06); --shadow-lg: 0 12px 32px rgba(15,23,42,0.1);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font-family: inherit; font-size: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 14px 0; }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #0ea5e9);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; box-shadow: 0 4px 10px rgba(29,78,216,0.26);
+  }
+  .brand-title { font-size: 16.5px; font-weight: 750; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: var(--text-subtle); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+
+  .pill-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .pill-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+  .pill-green { background: var(--success-soft); color: var(--success); border: 1px solid #a7f3d0; }
+  .pill-amber { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+  .pill-red { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+  .pill-slate { background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .mini-progress-wrap { display: flex; align-items: center; gap: 7px; background: var(--surface-soft); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+  .mini-bar { width: 72px; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 999px; transition: width 0.35s ease; }
+
+  .nav-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    appearance: none; border: none; background: transparent; padding: 9px 13px;
+    font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+    border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .nav-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 18px 14px 52px; }
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+  .card-title { font-size: 16px; font-weight: 750; margin: 0 0 10px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #1d4ed8 100%);
+    color: #fff; border-radius: 18px; padding: 22px; box-shadow: var(--shadow-lg);
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 21px; margin: 8px 0; line-height: 1.3; }
+  .hero p { margin: 0; color: rgba(255,255,255,0.85); font-size: 13.5px; }
+  .hero-badge-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .hero-chip { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .hero-chip-warn { background: rgba(251,191,36,0.22); border-color: rgba(251,191,36,0.45); color: #fef3c7; }
+
+  .countdown-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 14px; }
+  .cd-header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,0.92); font-weight: 650; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; text-align: center; margin-bottom: 10px; }
+  .cd-unit { background: rgba(15,23,42,0.34); border-radius: 10px; padding: 9px 4px; }
+  .cd-num { font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cd-label { font-size: 11px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+  .cd-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .cd-date-input { background: rgba(255,255,255,0.96); color: var(--text); border: none; border-radius: 8px; padding: 6px 8px; font-size: 12.5px; font-weight: 600; flex: 1; min-width: 135px; }
+  .btn-ghost-light { appearance: none; background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.26); }
+  .cd-exam-strip { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.18); font-size: 12px; color: #fef3c7; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+  .kpi-label { font-size: 12px; color: var(--text-subtle); }
+  .kpi-value { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 2px 0; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+  .overall-progress { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .progress-track { flex: 1; min-width: 150px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #10b981); border-radius: 999px; transition: width 0.35s ease; }
+
+  .btn { appearance: none; border: 1px solid var(--border-strong); background: #fff; color: var(--text); border-radius: 9px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s; }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-danger-outline { color: var(--danger); border-color: #fecaca; background: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+  .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-pill { appearance: none; border: 1px solid var(--border); background: #fff; color: var(--text-muted); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .plan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+  .day-card.phase-foundation { border-top: 3px solid #10b981; }
+  .day-card.phase-sprint { border-top: 3px solid #2563eb; }
+  .day-card.done-day { border-color: #a7f3d0; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 55px); }
+  .day-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .day-num { display: inline-block; font-size: 11px; font-weight: 750; padding: 2px 7px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); margin-bottom: 3px; }
+  .day-card.phase-foundation .day-num { background: var(--success-soft); color: var(--success); }
+  .day-title { font-size: 14.5px; font-weight: 750; margin: 0; }
+  .day-focus { font-size: 12px; color: var(--text-subtle); margin-top: 2px; }
+  .task-list { display: flex; flex-direction: column; gap: 6px; }
+  .task-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 13px; }
+  .task-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+  .task-item.checked { background: var(--success-soft); color: #065f46; }
+  .task-item.checked span { text-decoration: line-through; opacity: 0.78; }
+
+  .schedule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  .sch-day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .sch-day-head { padding: 12px 15px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 14px; }
+  .sch-rows { padding: 10px 14px; display: flex; flex-direction: column; gap: 7px; }
+  .sch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: #fff; }
+  .sch-row-time { font-size: 12.5px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sch-row-sub { font-size: 14px; font-weight: 700; }
+  .sch-row-meta { font-size: 11.5px; color: var(--text-subtle); }
+
+  .subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .subj-btn { appearance: none; border: 1px solid var(--border); background: #fff; color: var(--text-muted); padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 650; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .subj-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .subj-header-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .paper-guide-card { background: linear-gradient(135deg,#f8fafc,#eff6ff); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pg-col { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+  .pg-label { font-size: 11.5px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+  .pg-text { font-size: 12.5px; color: #1e293b; line-height: 1.5; }
+
+  .subj-sections { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .note-card.full-span { grid-column: 1 / -1; }
+  .note-card h3 { margin: 0 0 9px; font-size: 14.5px; font-weight: 750; }
+  .note-list { margin: 0; padding-left: 18px; font-size: 13px; color: #1e293b; }
+  .note-list li { margin-bottom: 6px; }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-left: 3.5px solid var(--primary); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; margin: 7px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", monospace; overflow-x: auto; }
+  .callout-hk { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #78350f; margin-top: 8px; }
+  .callout-strategy { background: #fef2f2; border: 1.5px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 10px; padding: 11px 13px; font-size: 13.5px; color: #7f1d1d; font-weight: 700; margin-bottom: 10px; }
+  .callout-tip { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #1e3a8a; }
+
+  .dictation-card { background: var(--surface); border: 1.5px solid #fecaca; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+  .dict-row { display: grid; grid-template-columns: auto 1fr auto; gap: 9px; align-items: start; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; margin-bottom: 8px; }
+  .dict-row.done { background: #f0fdf4; border-color: #a7f3d0; }
+  .dict-num { width: 24px; height: 24px; border-radius: 7px; background: #fef2f2; color: #dc2626; font-size: 12px; font-weight: 750; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .dict-row.done .dict-num { background: #059669; color: #fff; }
+  .dict-quote { font-size: 13.5px; color: #1e293b; cursor: pointer; padding: 6px 9px; border-radius: 7px; background: #f8fafc; border: 1px dashed #cbd5e1; line-height: 1.65; margin-top: 4px; }
+  .dict-quote.masked { color: #64748b; background: #f1f5f9; font-size: 12.5px; }
+  .dict-check-label { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); cursor: pointer; white-space: nowrap; margin-top: 2px; }
+  .dict-check-label input { width: 16px; height: 16px; accent-color: var(--success); }
+
+  .math-qw-card { background: linear-gradient(135deg,#eff6ff,#ffffff); border: 1.5px solid #93c5fd; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+  .mq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 6px; }
+  table.clean-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.clean-table th, table.clean-table td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.clean-table th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+
+  .quiz-shell { max-width: 820px; margin: 0 auto; }
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+  .quiz-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12.5px; color: var(--text-subtle); }
+  .quiz-q { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 9px; }
+  .quiz-opt { appearance: none; text-align: left; width: 100%; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 11px; padding: 11px 13px; font-size: 13.5px; color: #0f172a; cursor: pointer; display: flex; align-items: flex-start; gap: 9px; }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: #065f46; font-weight: 600; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: #991b1b; }
+  .quiz-opt-letter { width: 23px; height: 23px; border-radius: 6px; background: #e2e8f0; color: #334155; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 750; flex-shrink: 0; }
+  .quiz-opt.correct .quiz-opt-letter { background: var(--success); color: #fff; }
+  .quiz-opt.wrong .quiz-opt-letter { background: var(--danger); color: #fff; }
+  .quiz-explain { margin-top: 12px; padding: 11px 13px; border-radius: 10px; font-size: 13px; }
+  .quiz-explain.good { background: var(--success-soft); border: 1px solid #a7f3d0; color: #064e3b; }
+  .quiz-explain.bad { background: var(--danger-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+  .quiz-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+  .fc-stage { max-width: 680px; margin: 0 auto; }
+  .fc-scene { perspective: 1200px; margin: 12px 0 16px; }
+  .fc-card { position: relative; width: 100%; min-height: 270px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); cursor: pointer; }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+  .fc-back { transform: rotateY(180deg); background: linear-gradient(180deg,#eff6ff,#ffffff); border-color: var(--primary-border); }
+  .fc-content { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 0; }
+  .fc-front-text { font-size: 19px; font-weight: 750; color: #0f172a; line-height: 1.45; }
+  .fc-back-text { font-size: 15.5px; font-weight: 600; color: #1e293b; line-height: 1.65; white-space: pre-line; }
+  .fc-hint { font-size: 12px; color: var(--text-subtle); text-align: center; }
+  .fc-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+  .search-input { width: 100%; max-width: 300px; padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border-strong); background: #fff; font-size: 13px; color: var(--text); }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 100; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 16px; padding: 20px; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); }
+  .modal-box h3 { margin: 0 0 8px; font-size: 16.5px; }
+  .modal-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .footer { text-align: center; font-size: 11.5px; color: var(--text-subtle); padding: 16px 14px 32px; }
+
+  @media (max-width: 900px) {
+    .hero, .paper-guide-card { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .plan-grid, .schedule-grid, .subj-sections, .mq-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .brand-title { font-size: 15px; }
+    .hero { padding: 16px; }
+    .hero h1 { font-size: 18px; }
+    .cd-num { font-size: 20px; }
+    .mini-progress-wrap { display: none; }
+    .dict-row { grid-template-columns: auto 1fr; }
+    .dict-check-label { grid-column: 2; justify-self: start; }
+    .fc-face { padding: 16px; }
+    .fc-front-text { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-badge">皖</div>
+        <div>
+          <div class="brand-title">2027安徽合格考 · 零基础打底+10天冲刺保过手册</div>
+          <div class="brand-sub">
+            <span class="pill-tag pill-blue">香港学生专版 · 合肥考区</span>
+            <span class="pill-tag pill-green">100% 必修内容</span>
+            <span class="pill-tag pill-amber">英语无需重点复习（不含听力）</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini-progress-wrap">
+        <span>总进度</span>
+        <div class="mini-bar"><div class="mini-bar-fill" id="miniBarFill" style="width:0%"></div></div>
+        <strong id="miniPct">0%</strong>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="主导航">
+      <button class="nav-tab active" data-view="overview">总览 & 18天计划</button>
+      <button class="nav-tab" data-view="schedule">官方日程</button>
+      <button class="nav-tab" data-view="subjects">11科必修速查</button>
+      <button class="nav-tab" data-view="quiz">自测刷题(206题) <span class="nav-badge" id="wrongBadge" style="display:none">0</span></button>
+      <button class="nav-tab" data-view="flashcards">翻转记忆卡(108张)</button>
+      <button class="nav-tab" data-view="hkguide">繁简与术语贴士</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- OVERVIEW -->
+  <section id="view-overview" class="view active">
+    <div class="hero">
+      <div>
+        <div class="hero-badge-row">
+          <span class="hero-chip">目标：稳过合格（不编造分数线）</span>
+          <span class="hero-chip hero-chip-warn">12/18–12/25 打底 + 12/26–1/4 冲刺</span>
+        </div>
+        <h1>专为香港零基础同学定制的两阶段保过计划</h1>
+        <p>从 12 月 18 日到 1 月 4 日收官，先用 8 天零基础打底，再用 10 天高强度冲刺刷题背卡；<strong>1 月 4 日之后不再排新任务</strong>。英语底子好且不考听力，已把全部时间让给其他科目。</p>
+      </div>
+      <div class="countdown-box">
+        <div class="cd-header-row">
+          <span id="cdModeLabel">复习完成截止倒计时</span>
+          <span class="pill-tag" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">可手动修改</span>
+        </div>
+        <div class="countdown-grid">
+          <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-label">天</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-label">时</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-label">分</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-label">秒</div></div>
+        </div>
+        <div class="cd-controls">
+          <input type="date" id="targetDateInput" class="cd-date-input" aria-label="自定义截止或考试日期" />
+          <button class="btn-ghost-light" id="presetDeadline">复习截止 1/4</button>
+          <button class="btn-ghost-light" id="presetOfficial">首考 1/8</button>
+        </div>
+        <div class="cd-exam-strip">
+          <span id="cdTargetSub">截止目标：2027-01-04 23:59</span>
+          <span>正式首考：<strong>2027年1月8日 08:30</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">两阶段计划已完成</div><div class="kpi-value" id="kpiTasks">0/0</div><div class="kpi-sub">12/18 至 1/4 收官</div></div>
+      <div class="kpi-card"><div class="kpi-label">翻转记忆卡已掌握</div><div class="kpi-value" id="kpiCards">0/108</div><div class="kpi-sub">古诗/公式/方程式/政治术语</div></div>
+      <div class="kpi-card"><div class="kpi-label">自测正确率</div><div class="kpi-value" id="kpiQuizAcc">--</div><div class="kpi-sub" id="kpiQuizSub">尚未开始刷题</div></div>
+      <div class="kpi-card"><div class="kpi-label">错题本待复习</div><div class="kpi-value" id="kpiWrong">0</div><div class="kpi-sub">自动保存于本机浏览器</div></div>
+    </div>
+
+    <div class="overall-progress">
+      <div>
+        <strong style="font-size:14px;">整体备考完成度</strong>
+        <div style="font-size:11.5px; color:var(--text-subtle);">综合计划清单 + 记忆卡 + 刷题进度</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="overallProgressFill" style="width:0%"></div></div>
+      <strong style="font-size:17px; color:var(--primary);" id="overallProgressPct">0%</strong>
+      <button class="btn btn-danger-outline btn-sm" id="resetAllBtn">重置进度</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <div>
+          <h2 style="margin:0 0 3px; font-size:17px;">试卷题型 & 考什么（11科一表看懂）</h2>
+          <p style="margin:0; font-size:12px; color:var(--text-muted);">官方明确考试时间、满分（笔试各100分，信息+通用合卷100分/60分钟）与必修范围；具体题型标为<strong>「常见卷型参考」</strong>，不编造分数线或各题分值。</p>
+        </div>
+        <span class="pill-tag pill-amber">常见卷型参考 · 100%必修</span>
+      </div>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead><tr><th>科目</th><th>形式 / 时长 / 满分</th><th>常见卷型参考</th><th>主要考什么</th></tr></thead>
+          <tbody id="overviewPaperTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <h2 style="margin:0; font-size:17.5px; font-weight:750;">两阶段复习计划（12月18日–2027年1月4日）</h2>
+      <div class="pill-group" id="planFilters">
+        <button class="filter-pill active" data-filter="all">全部 18 天</button>
+        <button class="filter-pill" data-filter="foundation">零基础打底(8天)</button>
+        <button class="filter-pill" data-filter="sprint">10天冲刺(10天)</button>
+        <button class="filter-pill" data-filter="pending">未完成</button>
+        <button class="filter-pill" data-filter="done">已完成</button>
+      </div>
+    </div>
+    <div class="plan-grid" id="planGrid"></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="view-schedule" class="view">
+    <div class="card" style="margin-bottom:14px; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
+      <h2 style="margin:0 0 6px; font-size:18.5px;">2027年安徽省普通高中学业水平合格性考试时间（已核实）</h2>
+      <p style="margin:0; font-size:13px; color:var(--text-muted);">笔试 9 科（语数外 90 分钟，其余 6 科 60 分钟，满分各 100 分）｜ 信息技术 + 通用技术合卷机考（60 分钟，共 100 分）。具体场次与考点以准考证为准。</p>
+    </div>
+    <div class="schedule-grid">
+      <div class="sch-day-card">
+        <div class="sch-day-head"><span>2027年1月8日（笔试第1天）</span><span class="pill-tag pill-red">4科连考</span></div>
+        <div class="sch-rows">
+          <div class="sch-row"><div><div class="sch-row-sub">语文</div><div class="sch-row-meta">必修上/下 · 90分钟</div></div><div class="sch-row-time">08:30 – 10:00</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">物理</div><div class="sch-row-meta">必修一/二/三 · 60分钟</div></div><div class="sch-row-time">10:40 – 11:40</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">历史</div><div class="sch-row-meta">纲要上/下 · 60分钟</div></div><div class="sch-row-time">14:30 – 15:30</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">化学</div><div class="sch-row-meta">必修一/二 · 60分钟</div></div><div class="sch-row-time">16:10 – 17:10</div></div>
+        </div>
+      </div>
+      <div class="sch-day-card">
+        <div class="sch-day-head"><span>2027年1月9日（笔试第2天）</span><span class="pill-tag pill-amber">4科连考</span></div>
+        <div class="sch-rows">
+          <div class="sch-row"><div><div class="sch-row-sub">数学</div><div class="sch-row-meta">必修一/二 · 90分钟</div></div><div class="sch-row-time">08:30 – 10:00</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">思想政治</div><div class="sch-row-meta">必修1–4 · 60分钟</div></div><div class="sch-row-time">10:40 – 11:40</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">生物学</div><div class="sch-row-meta">必修1/2 · 60分钟</div></div><div class="sch-row-time">14:30 – 15:30</div></div>
+          <div class="sch-row"><div><div class="sch-row-sub">地理</div><div class="sch-row-meta">必修一/二 · 60分钟</div></div><div class="sch-row-time">16:10 – 17:10</div></div>
+        </div>
+      </div>
+      <div class="sch-day-card">
+        <div class="sch-day-head"><span>2027年1月10日（笔试第3天）</span><span class="pill-tag pill-blue">优势科</span></div>
+        <div class="sch-rows">
+          <div class="sch-row" style="background:#fef2f2; border-color:#fecaca;">
+            <div><div class="sch-row-sub">外语 / 英语 <span class="pill-tag pill-red">不含听力</span></div><div class="sch-row-meta">90分钟 · 全笔试</div></div>
+            <div class="sch-row-time" style="color:#dc2626;">08:30 – 10:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="sch-day-card">
+        <div class="sch-day-head"><span>2027年1月11日 – 14日（上机考试）</span><span class="pill-tag pill-slate">合卷机考</span></div>
+        <div class="sch-rows">
+          <div class="sch-row"><div><div class="sch-row-sub">信息技术 + 通用技术（合卷）</div><div class="sch-row-meta">合卷60分钟 · 100分 · 场次以准考证为准</div></div><div class="sch-row-time">分批次机考</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">考场实用提醒（香港同学专版）</h3>
+      <div class="subj-sections">
+        <div class="callout-hk" style="margin-top:0;"><strong>证件与文具：</strong>带齐准考证及有效证件（港澳居民居住证或回乡证，按学校通知要求），2B铅笔、0.5mm黑色签字笔、橡皮与尺子。</div>
+        <div class="callout-tip"><strong>作答规范：</strong>选择题涂卡饱满；主观题在黑框内用规范<strong>简体字</strong>书写，注意语文默写通假字原字，不空题。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="view-subjects" class="view">
+    <div class="subject-tabs" id="subjectTabs"></div>
+    <div id="subjectContent"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-shell">
+      <div class="filter-bar">
+        <div class="pill-group" id="quizModePills">
+          <button class="filter-pill active" data-qmode="order">顺序刷题</button>
+          <button class="filter-pill" data-qmode="random">随机抽题</button>
+          <button class="filter-pill" data-qmode="wrong">错题本重做 (<span id="wrongCountInline">0</span>)</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="quizSubjectSelect" class="search-input" style="max-width:210px; padding:6px 9px;"></select>
+          <button class="btn btn-sm" id="quizRestartBtn">重新开始</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="view-flashcards" class="view">
+    <div class="fc-stage">
+      <div class="filter-bar">
+        <select id="fcSubjectSelect" class="search-input" style="max-width:210px; padding:6px 9px;"></select>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="fcHideMasteredBtn">仅看未掌握</button>
+          <button class="btn btn-sm" id="fcShuffleBtn">随机洗牌</button>
+        </div>
+      </div>
+      <div id="fcStatsLine" style="text-align:center; font-size:12.5px; color:var(--text-subtle); margin-bottom:6px;"></div>
+      <div id="fcArea"></div>
+    </div>
+  </section>
+
+  <!-- HK GUIDE -->
+  <section id="view-hkguide" class="view">
+    <div class="card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0 0 3px; font-size:17.5px;">繁简对照 & 香港/内地学科术语速查</h2>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">避开默写易混字，秒懂内地试卷用词。</p>
+        </div>
+        <input type="text" id="hkSearchInput" class="search-input" placeholder="搜索繁体、简体或术语..." />
+      </div>
+      <div class="pill-group" id="hkCategoryPills" style="margin-bottom:10px;">
+        <button class="filter-pill active" data-cat="all">全部</button>
+        <button class="filter-pill" data-cat="易混繁简">易混繁简字</button>
+        <button class="filter-pill" data-cat="理科术语">理科术语</button>
+        <button class="filter-pill" data-cat="文科政治">文科与政治</button>
+        <button class="filter-pill" data-cat="信息技术">信息与通用技术</button>
+      </div>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead><tr><th>类别</th><th>香港常用 / 繁体</th><th>内地标准 / 简体</th><th>白话避坑提示</th></tr></thead>
+          <tbody id="hkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  2027安徽省普通高中学业水平合格性考试 · 零基础打底+10天冲刺保过手册（单文件离线可用，进度保存在本机浏览器）<br>
+  全部知识点严格基于课标必修教材内容，不编造分数线或各题分值等官方未公布数据。
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">确认操作</h3>
+    <p id="modalDesc"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancelBtn">取消</button>
+      <button class="btn btn-primary" id="modalOkBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLAN_DAYS = [{"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月18日", "subTitle": "打底 D1", "title": "语文古诗文入门 + 数学集合与复数", "focus": "最容易先拿分的零基础起点", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f1t1", "text": "语文：熟读并隐藏自测《沁园春·长沙》《短歌行》《归园田居（其一）》《静女》"}, {"id": "f1t2", "text": "数学：搞懂集合交/并/补与复数实部、虚部、模长（零基础先拿分清单第1–2项）"}, {"id": "f1t3", "text": "刷题：做语文、数学基础自测各 5 题，熟悉选择题读题节奏"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月19日", "subTitle": "打底 D2", "title": "语文唐宋词 + 数学向量与函数求值", "focus": "建立“先拿固定分”的信心", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f2t1", "text": "语文：背默《登高》《琵琶行》《梦游天姥吟留别》《登岳阳楼》常考句"}, {"id": "f2t2", "text": "数学：掌握向量坐标加减/平行/垂直、求函数值与特殊角三角函数值"}, {"id": "f2t3", "text": "闪卡：翻看“古诗文上下句”与“数学公式”卡片各 10 张"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月20日", "subTitle": "打底 D3", "title": "物理必修一力学入门 + 历史中国古代史", "focus": "看懂物理单位公式 + 朝代先后顺序", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f3t1", "text": "物理：认识速度/加速度/重力/弹力/摩擦力，背匀变速直线运动 3 大公式"}, {"id": "f3t2", "text": "历史：按“秦汉→隋唐→宋元→明清”时间轴记住每朝 2 个核心制度/事件"}, {"id": "f3t3", "text": "对照“繁简与术语贴士”消除理科常见用词差异"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月21日", "subTitle": "打底 D4", "title": "化学必修一基础概念 + 政治必修1-2白话通", "focus": "打通内地化学与政治基本词汇", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f4t1", "text": "化学：理解物质的量（n=m/M=V/Vm=cV）、胶体丁达尔效应、氧化还原“升失氧”"}, {"id": "f4t2", "text": "思想政治：用白话版读懂“中特”“两个毫不动摇”“宏观调控”“新发展理念”"}, {"id": "f4t3", "text": "刷题：做化学、政治基础自测各 5 题"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月22日", "subTitle": "打底 D5", "title": "生物学必修1细胞与运输 + 语文宋词与文言入门", "focus": "用形象记忆轻松拿下生物基础", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f5t1", "text": "生物学：分清原核/真核、线粒体/叶绿体，看懂物质跨膜运输与酶的特性"}, {"id": "f5t2", "text": "语文：背默《念奴娇·赤壁怀古》《永遇乐·京口北固亭怀古》《声声慢》"}, {"id": "f5t3", "text": "闪卡：标记今日已掌握的生物与语文卡片"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月23日", "subTitle": "打底 D6", "title": "地理必修一自然基础 + 数学概率与几何体", "focus": "地理看图识原理 + 数学拿下送分计算", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f6t1", "text": "地理：记住大气组成与分层、热力环流、海水性质与运动、水循环环节"}, {"id": "f6t2", "text": "数学：掌握古典概型概率计算、柱/锥/球体积公式（零基础先拿分清单收尾）"}, {"id": "f6t3", "text": "刷题：做地理、数学自测各 5 题"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月24日", "subTitle": "打底 D7", "title": "历史近现代史 + 化学元素与能量基础", "focus": "理清中国近代重大年份与化学高频考点", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f7t1", "text": "历史：记忆 1840、1895、1911、1919、1921、1945、1949、1978 节点意义"}, {"id": "f7t2", "text": "化学：熟悉钠/铁/铝/氯/硫/氮化合物核心性质，初看原电池与吸放热反应"}, {"id": "f7t3", "text": "语文：背默《劝学》《师说》高频必考句，留意通假字「知」"}]}, {"phase": "foundation", "phaseLabel": "零基础打底", "day": "12月25日", "subTitle": "打底 D8", "title": "信息技术与通用技术基础初探", "focus": "熟悉合卷机考常见常识，零压力打底", "tag": "零基础打底", "tagClass": "pill-green", "tasks": [{"id": "f8t1", "text": "信息技术：认识二进制转十进制、流程图图形含义、Python 整除//与取余%"}, {"id": "f8t2", "text": "通用技术：看懂三视图“长对正、高平齐、宽相等”与三角形稳定性"}, {"id": "f8t3", "text": "复盘：整理前 8 天错题本，准备进入 10 天冲刺阶段"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月26日", "subTitle": "冲刺 D1", "title": "语文文言赋文默写 + 阅读/作文保分模板", "focus": "死守第一场语文固定分（默写+作文+分点）", "tag": "第1天开考科", "tagClass": "pill-red", "tasks": [{"id": "s1t1", "text": "语文：默写《赤壁赋》《阿房宫赋》《六国论》《谏太宗十思疏》"}, {"id": "s1t2", "text": "语文：通读《庖丁解牛》《烛之武退秦师》《侍坐》重点句，熟记高频实词/虚词"}, {"id": "s1t3", "text": "语文：记住“现代文分点作答、作文一定要写完”，刷完语文 20 题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月27日", "subTitle": "冲刺 D2", "title": "物理必修二曲线/功能 + 必修三电磁与能源", "focus": "补齐必修三磁场/电磁感应/电磁波/能源", "tag": "第1天开考科", "tagClass": "pill-red", "tasks": [{"id": "s2t1", "text": "物理：过一遍平抛、向心力、万有引力黄金代换、动能定理与机械能守恒"}, {"id": "s2t2", "text": "物理必修三：复习静电场、恒定电流、磁场、电磁感应初步、电磁波与能源"}, {"id": "s2t3", "text": "刷题：完成物理全部 20 道单选题并查看解析"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月28日", "subTitle": "冲刺 D3", "title": "历史世界史 + 亚非拉独立与当代世界格局", "focus": "补齐纲要下全主线", "tag": "第1天开考科", "tagClass": "pill-red", "tasks": [{"id": "s3t1", "text": "历史：串联新航路开辟、文艺复兴/启蒙运动、两次工业革命与冷战"}, {"id": "s3t2", "text": "历史纲要下：重点过“亚非拉民族独立运动”与“当代世界多极化/全球化”"}, {"id": "s3t3", "text": "刷题：完成历史全部 20 道单选题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月29日", "subTitle": "冲刺 D4", "title": "化学反应原理 + 有机入门 + 可持续发展", "focus": "补齐原电池/热能/速率限度/硫氮/环保", "tag": "第1天开考科", "tagClass": "pill-red", "tasks": [{"id": "s4t1", "text": "化学：掌握元素周期律、原电池正负极判断、化学反应与热能、速率与限度"}, {"id": "s4t2", "text": "化学：复习硫和氮的化合物、甲烷/乙烯/乙醇/乙酸与化学可持续发展"}, {"id": "s4t3", "text": "刷题：完成化学全部 20 道单选题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月30日", "subTitle": "冲刺 D5", "title": "数学必修一/二核心公式强化与刷题", "focus": "稳抓“零基础先拿这几类分”", "tag": "第2天开考科", "tagClass": "pill-amber", "tasks": [{"id": "s5t1", "text": "数学：逐项勾选核对“零基础先拿这几类分”7 大模块"}, {"id": "s5t2", "text": "数学：复习幂指对图像、正弦/余弦定理、立体几何与频率分布直方图"}, {"id": "s5t3", "text": "刷题：完成数学全部 20 道单选题，记录计算粗心错题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "12月31日", "subTitle": "冲刺 D6", "title": "思想政治必修1–4 + 主观题万能踩分句", "focus": "白话理解 + 套话保分", "tag": "第2天开考科", "tagClass": "pill-amber", "tasks": [{"id": "s6t1", "text": "政治：复习经济/法治/哲学/文化高频观点与对应机关主体"}, {"id": "s6t2", "text": "政治：背熟 5 类主观题万能踩分金句（分点写“主语+踩分词+材料”）"}, {"id": "s6t3", "text": "刷题：完成思想政治全部 20 道单选题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "1月1日", "subTitle": "冲刺 D7", "title": "生物学光合呼吸 + 遗传变异与伴性遗传", "focus": "补齐必修1/2全部高频点", "tag": "第2天开考科", "tagClass": "pill-amber", "tasks": [{"id": "s7t1", "text": "生物：复习光合/呼吸场所、有丝与减数分裂区别、跨膜运输与酶的特性"}, {"id": "s7t2", "text": "生物：掌握分离/自由组合比例、伴性遗传特点、基因突变与染色体变异"}, {"id": "s7t3", "text": "刷题：完成生物学全部 20 道单选题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "1月2日", "subTitle": "冲刺 D8", "title": "地理植被土壤/自然灾害/人口 + 大题模板", "focus": "地理主观题拿满基础要点", "tag": "第2天开考科", "tagClass": "pill-amber", "tasks": [{"id": "s8t1", "text": "地理：过一遍植被与土壤、常见自然灾害防灾、人口分布与迁移"}, {"id": "s8t2", "text": "地理：背熟农业/工业/交通/城市化/可持续发展 5 类答题角度"}, {"id": "s8t3", "text": "刷题：完成地理全部 20 道单选题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "1月3日", "subTitle": "冲刺 D9", "title": "信息技术 + 通用技术（合卷机考闯关）", "focus": "机考单选拿高分稳过", "tag": "机考合卷", "tagClass": "pill-blue", "tasks": [{"id": "s9t1", "text": "信息技术：过一遍 Python 语法、列表下标、进制换算、信息安全与 AI"}, {"id": "s9t2", "text": "通用技术：过一遍三视图、结构强度/稳定性、流程/系统/开环闭环控制"}, {"id": "s9t3", "text": "刷题：完成信息技术 20 题 + 通用技术 20 题"}]}, {"phase": "sprint", "phaseLabel": "10天冲刺", "day": "1月4日", "subTitle": "冲刺 D10 · 复习截止", "title": "全科错题清零 + 考场准备（今日收官）", "focus": "不再排新任务 · 安心备考", "tag": "复习截止日", "tagClass": "pill-green", "tasks": [{"id": "s10t1", "text": "错题本清零：切换至“错题本重做”，把所有答错标记题重做一遍"}, {"id": "s10t2", "text": "默写抽查：随机隐藏抽查语文 20 篇高频易错字与政治万能踩分句"}, {"id": "s10t3", "text": "英语（轻量提醒）：仅需确认本次不考听力、看一眼书信格式即可，无需额外复习"}, {"id": "s10t4", "text": "考场准备：核对准考证时间/考点、港澳居住证或回乡证、2B铅笔与0.5mm黑笔"}]}];
+const MANDATORY_20_QUOTES = [{"id": "p1", "src": "《沁园春·长沙》毛泽东", "lines": ["鹰击长空，鱼翔浅底，万类霜天竞自由。", "怅寥廓，问苍茫大地，谁主沉浮？", "恰同学少年，风华正茂；书生意气，挥斥方遒。"], "tip": "易错：怅寥廓（寥，宝盖头）；挥斥方遒（遒，勿写错）"}, {"id": "p2", "src": "《短歌行》曹操", "lines": ["对酒当歌，人生几何？譬如朝露，去日苦多。", "青青子衿，悠悠我心。", "山不厌高，海不厌深。周公吐哺，天下归心。"], "tip": "易错：譬（别写成避）；衿（衣字旁）；哺"}, {"id": "p3", "src": "《归园田居（其一）》陶渊明", "lines": ["羁鸟恋旧林，池鱼思故渊。", "方宅十余亩，草屋八九间。", "久在樊笼里，复得返自然。"], "tip": "易错：羁；樊笼（别写成凡）"}, {"id": "p4", "src": "《梦游天姥吟留别》李白", "lines": ["安能摧眉折腰事权贵，使我不得开心颜！", "半壁见海日，空中闻天鸡。", "世间行乐亦如此，古来万事东流水。"], "tip": "易错：摧（提手旁，别写成催）"}, {"id": "p5", "src": "《登高》杜甫", "lines": ["无边落木萧萧下，不尽长江滚滚来。", "万里悲秋常作客，百年多病独登台。", "艰难苦恨繁霜鬓，潦倒新停浊酒杯。"], "tip": "易错：萧（草字头）；作客（非做客）；繁霜鬓"}, {"id": "p6", "src": "《琵琶行》白居易", "lines": ["千呼万唤始出来，犹抱琵琶半遮面。", "别有幽愁暗恨生，此时无声胜有声。", "同是天涯沦落人，相逢何必曾相识！"], "tip": "易错：遮；幽愁（非忧愁）；沦落"}, {"id": "p7", "src": "《念奴娇·赤壁怀古》苏轼", "lines": ["大江东去，浪淘尽，千古风流人物。", "乱石穿空，惊涛拍岸，卷起千堆雪。", "人生如梦，一尊还酹江月。"], "tip": "易错：尊（通“樽”，默写写原字“尊”）；酹"}, {"id": "p8", "src": "《永遇乐·京口北固亭怀古》辛弃疾", "lines": ["想当年，金戈铁马，气吞万里如虎。", "元嘉草草，封狼居胥，赢得仓皇北顾。", "凭谁问：廉颇老矣，尚能饭否？"], "tip": "易错：狼居胥；赢得（别写成赢的）；仓皇"}, {"id": "p9", "src": "《声声慢》李清照", "lines": ["寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", "梧桐更兼细雨，到黄昏、点点滴滴。", "这次第，怎一个愁字了得！"], "tip": "易错：戚戚；梧桐；次第"}, {"id": "p10", "src": "《劝学》荀子", "lines": ["故木受绳则直，金就砺则利，君子博学而日参省乎己，则知明而行无过矣。", "积土成山，风雨兴焉；积水成渊，蛟龙生焉。", "锲而舍之，朽木不折；锲而不舍，金石可镂。"], "tip": "易错：砺；「知」通「智」，不能写成「智」；锲；镂"}, {"id": "p11", "src": "《师说》韩愈", "lines": ["古之学者必有师。师者，所以传道受业解惑也。", "是故弟子不必不如师，师不必贤于弟子，闻道有先后，术业有专攻，如是而已。", "吾师道也，夫庸知其年之先后生于吾乎？"], "tip": "易错：「受」通「授」，不能写成「授」；攻"}, {"id": "p12", "src": "《赤壁赋》苏轼", "lines": ["寄蜉蝣于天地，渺沧海之一粟。", "哀吾生之须臾，羡长江之无穷。", "惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色。"], "tip": "易错：蜉蝣；粟（别写成栗）；须臾；惟"}, {"id": "p13", "src": "《阿房宫赋》杜牧", "lines": ["秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。", "灭六国者六国也，非秦也；族秦者秦也，非天下也。", "高低冥迷，不知西东。"], "tip": "易错：暇（日字旁）；鉴；族"}, {"id": "p14", "src": "《六国论》苏洵", "lines": ["六国破灭，非兵不利，战不善，弊在赂秦。", "今日割五城，明日割十城，然后得一夕安寝。", "思厥先祖父，暴霜露，斩荆棘，以有尺寸之地。"], "tip": "易错：弊（别写成蔽）；赂；厥；荆棘"}, {"id": "p15", "src": "《谏太宗十思疏》魏征", "lines": ["居安思危，戒奢以俭。", "求木之长者，必固其根本；欲流之远者，必浚其泉源。", "怨不在大，可畏惟人；载舟覆舟，所宜深慎。"], "tip": "易错：奢、俭；浚（三点水）；覆"}, {"id": "p16", "src": "《庖丁解牛》庄子", "lines": ["依乎天理，批大郤，导大窾，因其固然。", "彼节者有间，而刀刃者无厚；以无厚入有间，恢恢乎其于游刃必有余地矣。", "提刀而立，为之四顾，为之踌躇满志。"], "tip": "易错：郤、窾；恢恢乎；踌躇"}, {"id": "p17", "src": "《烛之武退秦师》左传", "lines": ["若亡郑而有益于君，敢以烦执事。", "越国以鄙远，君知其难也，焉用亡郑以陪邻？", "因人之力而敝之，不仁；失其所与，不知。"], "tip": "易错：敝；「知」通「智」，不能写成「智」"}, {"id": "p18", "src": "《登岳阳楼》杜甫", "lines": ["吴楚东南坼，乾坤日夜浮。", "亲朋无一字，老病有孤舟。", "昔闻洞庭水，今上岳阳楼。"], "tip": "易错：坼（提土旁，别写成拆）；乾坤"}, {"id": "p19", "src": "《静女》诗经", "lines": ["静女其姝，俟我于城隅。", "爱而不见，搔首踟蹰。", "匪女之为美，美人之贻。"], "tip": "易错：姝、俟、隅；踟蹰；贻（贝字旁）"}, {"id": "p20", "src": "《子路、曾皙、冉有、公西华侍坐》论语", "lines": ["莫春者，春服既成，冠者五六人，童子六七人，浴乎沂，风乎舞雩，咏而归。", "宗庙之事，如会同，端章甫，愿为小相焉。"], "tip": "易错：莫（通“暮”）；沂；舞雩"}];
+const MATH_QUICK_WIN_CHECKLIST = [{"id": "mq1", "text": "集合运算：交集 A∩B（共同的）、并集 A∪B（合并全部）、补集 ∁UA"}, {"id": "mq2", "text": "复数：实部 a、虚部 b（不含 i）、共轭 a-bi、模长 √(a²+b²)、i²=-1"}, {"id": "mq3", "text": "向量坐标：a+b、平行 x₁y₂-x₂y₁=0、垂直 x₁x₂+y₁y₂=0、模长"}, {"id": "mq4", "text": "求函数值：把数字直接代入 f(x) 计算；注意分段函数选对区间"}, {"id": "mq5", "text": "特殊角三角函数：30°/45°/60° 的 sin、cos、tan 值直接背下来"}, {"id": "mq6", "text": "古典概型：P(A) = 满足条件个数 / 总结果个数（常列树状图或枚举）"}, {"id": "mq7", "text": "几何体体积：柱体 V=Sh，锥体 V=⅓Sh，球体 V=⁴⁄₃πR³，球表面积 4πR²"}];
+const SUBJECTS = [{"id": "chinese", "name": "语文", "badge": "必修上/下 · 重点科", "examTime": "1月8日 08:30–10:00 (90分钟)", "color": "#dc2626", "tip": "核心保分策略：默写是固定分，作文一定要写完，现代文阅读分点作答。默写务必写规范简体字，避免通假字和繁简易混错字。", "sections": [{"title": "文言文高频实词 & 虚词速记", "table": {"head": ["高频词", "常见义项（合格考最爱考）"], "rows": [["之", "助词“的”；取消句子独立性；代词“他/它”；动词“去、往”"], ["而", "并列（并且）、转折（却）、承接（就）、修饰（着/地）"], ["以", "介词“用/凭借/因为”；连词“来/从而”"], ["其", "代词“他的/它的”；语气词“难道（反问）/大概（推测）”"], ["于", "介词“在、向、到、从、比、被（表被动）”"], ["善 / 疾 / 假 / 益", "善：好/擅长；疾：生病/强/快；假：借助；益：更加/好处"]]}}, {"title": "现代文阅读分点答题模板", "bullets": ["<strong>句子/段落作用：</strong>①结构上：开篇点题/总领全文；中间承上启下（过渡）；结尾总结全文/呼应开头。②内容上：写出……特点，表达作者……情感。", "<strong>修辞手法赏析：</strong>手法名称（比喻/拟人/排比等）+ 结合原文分析 + 生动形象地写出了…… + 表达了……感情。", "<strong>概括题技巧：</strong>分点作答（①……②……③……），多抓首尾中心句和原文关键词。"]}, {"title": "实用文 & 议论文保分写作框架（一定要写完）", "fullSpan": true, "bullets": ["<strong>标题：</strong>鲜明直接，亮出中心论点。", "<strong>开头（1段）：</strong>引述材料关键词（1–2句）+ 亮明中心论点（1句）。", "<strong>主体（3段并行）：</strong>每段用“分论点 + 1个事例 + 1句分析扣题”，保持条理清楚。", "<strong>结尾（1段）：</strong>回扣材料与论点，简短有力收尾。注意字数要求、不偏题、用规范简体字写完！"]}]}, {"id": "math", "name": "数学", "badge": "必修一/二", "examTime": "1月9日 08:30–10:00 (90分钟)", "color": "#2563eb", "tip": "零基础保过策略：先用上方“零基础先拿这几类分”清单吃透 7 大送分题型。不考导数和圆锥曲线等选择性必修内容。", "sections": [{"title": "集合与逻辑 / 函数与幂指对", "bullets": ["<strong>集合运算：</strong>交集 A∩B（公共部分）、并集 A∪B（合并全部）、补集 ∁UA（全集去掉A）。", "<strong>充分与必要：</strong>p⇒q 则 p 是充分条件，q 是必要条件（小范围推大范围）。", "<strong>函数奇偶性：</strong>奇函数 f(-x)=-f(x)（原点对称）；偶函数 f(-x)=f(x)（y轴对称）。", "<strong>指数与对数：</strong>a^m · a^n = a^(m+n)；logₐ(MN)=logₐM+logₐN；logₐa=1；logₐ1=0。"], "formula": "定义域常见限制：分母 ≠ 0；偶次根号内 ≥ 0；对数真数 > 0"}, {"title": "三角函数 & 解三角形", "bullets": ["<strong>特殊角值：</strong>sin30°=1/2，sin45°=√2/2，sin60°=√3/2；cos30°=√3/2，cos60°=1/2；tan45°=1。", "<strong>同角关系：</strong>sin²α + cos²α = 1；tanα = sinα / cosα。", "<strong>最小正周期：</strong>y = A sin(ωx + φ) 的周期 T = 2π / |ω|。"], "formula": "正弦定理：a/sinA = b/sinB = c/sinC = 2R\n余弦定理：a² = b² + c² - 2bc·cosA\n三角形面积：S = ½ab·sinC"}, {"title": "平面向量 & 复数（零基础稳拿）", "bullets": ["<strong>向量坐标：</strong>a+b=(x₁+x₂, y₁+y₂)；模长 |a| = √(x₁² + y₁²)。", "<strong>平行与垂直：</strong>a∥b ⇔ x₁y₂ - x₂y₁ = 0；a⊥b ⇔ x₁x₂ + y₁y₂ = 0。", "<strong>复数核心：</strong>i² = -1；z = a + bi 实部为 a、虚部为 b（不含 i）；共轭 z̄ = a - bi；模长 |z| = √(a² + b²)。"]}, {"title": "立体几何 & 统计概率", "bullets": ["<strong>几何体体积：</strong>柱体 V = Sh；锥体 V = ⅓Sh；球体 V = ⁴⁄₃πR³，球表面积 S = 4πR²。", "<strong>频率分布直方图：</strong>小矩形面积 = 频率，全部矩形面积之和 = 1。", "<strong>古典概型：</strong>P(A) = 事件A包含个数 / 总等可能结果个数。", "<strong>互斥与独立：</strong>互斥 P(A∪B)=P(A)+P(B)；独立 P(AB)=P(A)P(B)。"]}]}, {"id": "physics", "name": "物理", "badge": "必修一/二/三", "examTime": "1月8日 10:40–11:40 (60分钟)", "color": "#0284c7", "tip": "零基础保过策略：背准最常用一步公式、区分标量矢量、统一国际单位（m/s/kg/N/J/V/A），必修三的磁场、电磁感应、电磁波和能源概念题很好拿分！", "sections": [{"title": "必修一：匀变速直线运动 & 牛顿三定律", "formula": "v = v₀ + at | x = v₀t + ½at² | v² - v₀² = 2ax\n自由落体：v = gt, h = ½gt² (g≈10 m/s²)\n牛顿第二定律：F合 = ma", "bullets": ["<strong>惯性唯一量度：</strong>只与物体<strong>质量</strong>有关，与速度、受力无关。", "<strong>作用力与反作用力：</strong>等大、反向、作用在两个不同物体上。", "<strong>超重与失重：</strong>加速度向上为超重，向下为失重，实际<strong>重力不变</strong>。"]}, {"title": "必修二：曲线、平抛、万有引力、功与能", "formula": "平抛：水平 x = v₀t，竖直 y = ½gt²\n向心力：F = mv²/r = mω²r\n万有引力：F = GMm/r² | 黄金代换：GM = gR²\n功与能：W = Fs | Ek = ½mv² | Ep = mgh | W合 = ΔEk", "bullets": ["<strong>机械能守恒条件：</strong>只有重力或弹力做功（忽略阻力）。", "<strong>功率：</strong>P = W/t = Fv。"]}, {"title": "必修三：静电场 & 恒定电流", "formula": "库仑定律：F = kq₁q₂/r²\n场强：E = F/q = U/d（匀强电场）\n闭合电路欧姆定律：I = E / (R + r)\n电功率：P = UI = I²R = U²/R", "bullets": ["<strong>串联电路：</strong>电流处处相等，R总 = R₁ + R₂。", "<strong>并联电路：</strong>支路电压相等，1/R总 = 1/R₁ + 1/R₂。"]}, {"title": "必修三新增重点：磁场、电磁感应、电磁波、能源", "bullets": ["<strong>磁场与磁感线：</strong>磁体外部磁感线从 <strong>N 极指向 S 极</strong>，构成闭合曲线。通电导线垂直磁场受安培力 <code>F = BIL</code>，平行时不受力（F=0）。", "<strong>电磁感应初步：</strong>闭合回路的<strong>磁通量发生变化</strong>时，回路中产生感应电流（法拉第电磁感应现象，发电机原理）。", "<strong>电磁波：</strong>电磁波可以在<strong>真空中传播</strong>（不依赖空气），真空中波速等于光速 <code>c ≈ 3×10⁸ m/s</code>；无线电波、可见光、X射线等均属电磁波。", "<strong>能源与可持续发展：</strong>不可再生能源（煤、石油、天然气）；可再生能源（太阳能、风能、水能）；能量在转化和转移中总量守恒但有耗散（方向性）。"]}]}, {"id": "chemistry", "name": "化学", "badge": "必修一/二", "examTime": "1月8日 16:10–17:10 (60分钟)", "color": "#059669", "tip": "零基础保过策略：合格考重在识记现象、基础换算和原理常识。原电池、热能、速率限度、硫氮化合物和可持续发展都是选择题常客！", "sections": [{"title": "必修一：物质的量 / 离子 / 氧化还原", "formula": "n = m / M = N / Nₐ = V / Vₘ (标况 22.4 L/mol) = c · V\n稀释定律：c₁V₁ = c₂V₂", "bullets": ["<strong>氧化还原口诀：</strong>“升失氧，降得还”——化合价升高、失电子、发生氧化反应。", "<strong>胶体鉴别：</strong>丁达尔效应（光束通过产生光亮通路）。", "<strong>离子共存避坑：</strong>生成沉淀（BaSO₄、AgCl）、气体（CO₂）、水（H₂O）不能大量共存。"]}, {"title": "钠 / 铁 / 铝 / 氯 / 硫 / 氮核心化合物", "bullets": ["<strong>钠与铁：</strong>2Na + 2H₂O = 2NaOH + H₂↑；Na₂O₂ 淡黄色供氧。Na₂CO₃ 纯碱/苏打，NaHCO₃ 小苏打。Fe³⁺ 遇 KSCN 变<strong>血红色</strong>。", "<strong>铝与氯：</strong>Al 为两性金属（既与酸又与强碱反应放 H₂）。Cl₂ + H₂O ⇌ HCl + HClO（HClO 有漂白杀菌性）。", "<strong>硫和氮的化合物：</strong><strong>SO₂</strong> 有刺激性气味，使品红褪色（加热恢复），是酸雨成因之一；<strong>NH₃</strong> 为唯一碱性气体，使湿润红色石蕊试纸变蓝；<strong>NO/NO₂</strong> 等氮氧化物也会导致酸雨和光化学烟雾。"]}, {"title": "原电池 / 化学反应与热能 / 速率与限度", "bullets": ["<strong>原电池：</strong>将<strong>化学能转化为电能</strong>。较活泼金属作<strong>负极</strong>（失电子发生氧化反应），较不活泼金属/石墨作<strong>正极</strong>（得电子发生还原反应）。", "<strong>化学反应与热能：</strong>放热反应（燃烧、酸碱中和、活泼金属与酸）；吸热反应（如 Ba(OH)₂·8H₂O 与 NH₄Cl 反应、多数高温分解）。", "<strong>反应速率与限度：</strong>升温、加浓度、增大气体压强、用催化剂均可加快反应速率。可逆反应达到化学平衡（限度）时：<strong>v(正) = v(逆) ≠ 0</strong>（动态平衡）。"]}, {"title": "元素周期律 / 有机入门 / 可持续发展", "bullets": ["<strong>周期律：</strong>同周期从左→右：半径减小、金属性减弱、非金属性增强；同主族从上→下相反。", "<strong>4种有机入门物：</strong>甲烷 CH₄（取代）；乙烯 CH₂=CH₂（加成褪溴水）；乙醇 CH₃CH₂OH（羟基 -OH）；乙酸 CH₃COOH（羧基 -COOH，与乙醇发生<strong>酯化反应</strong>）。", "<strong>化学与可持续发展：</strong>常见金属冶炼（热分解、热还原、电解）；海水淡化与综合利用；煤/石油/天然气合理利用；<strong>绿色化学</strong>强调从源头减少污染、提高原子利用率、循环利用资源。"]}]}, {"id": "politics", "name": "思想政治", "badge": "必修1–4 · 白话精解", "examTime": "1月9日 10:40–11:40 (60分钟)", "color": "#ea580c", "tip": "香港同学捷径：用白话理解内地政治名词，做选择题先划掉“唯一/全部/彻底/只靠”等绝对化错项，大题分点写“主语+踩分词+材料”。", "sections": [{"title": "必修1 中特 & 必修2 经济与社会（白话对照）", "bullets": ["<strong>中特最本质特征：</strong>中国共产党领导。", "<strong>“两个毫不动摇”：</strong>白话——国企（公有制）托底民生关键领域，民企/私企（非公有制）带动创新和就业，两边都要支持。", "<strong>有效市场 + 有为政府：</strong>市场在资源配置中起决定性作用，政府通过<strong>宏观调控</strong>防垄断、保公平、稳物价。", "<strong>分配制度与新发展理念：</strong>按劳分配为主体、多种分配方式并存；五大新发展理念：<strong>创新、协调、绿色、开放、共享</strong>。"]}, {"title": "必修3 政治与法治 & 必修4 哲学与文化", "bullets": ["<strong>根本 vs 基本政治制度：</strong><strong>根本（唯一）</strong>＝人民代表大会制度（原则：民主集中制）；<strong>基本</strong>＝多党合作和政治协商、民族区域自治、基层群众自治（居委会/村委会）。", "<strong>全面依法治国主体：</strong>科学立法（人大）、严格执法（政府）、公正司法（法院/检察院）、全民守法（公民）。", "<strong>哲学核心原理：</strong>①物质决定意识→一切从实际出发、实事求是；②联系与发展（辩证法总特征）；③矛盾特殊性→具体问题具体分析；④实践是检验认识真理性的唯一标准。", "<strong>文化与价值观：</strong>对中华优秀传统文化“创造性转化、创新性发展”；社会主义核心价值观个人层面：爱国、敬业、诚信、友善。"]}, {"title": "主观题踩分万能话术（背这5条直接套）", "fullSpan": true, "table": {"head": ["题目问法关键词", "可直接套用的踩分句"], "rows": [["经济高质量发展", "贯彻创新、协调、绿色、开放、共享的新发展理念；推动有效市场和有为政府更好结合，满足人民美好生活需要。"], ["政府 / 部门履职", "坚持以人民为中心的发展思想；依法行政、严格执法，建设法治政府和服务型政府。"], ["社区 / 基层治理", "发挥基层群众自治组织（居委会/村委会）作用，坚持民主协商、民主决策、民主管理、民主监督。"], ["哲学分析材料", "①物质决定意识，坚持一切从实际出发；②联系和发展是普遍客观的；③矛盾具有特殊性，坚持具体问题具体分析。"], ["文化传承传播", "坚定文化自信，推动中华优秀传统文化创造性转化、创新性发展，借助现代科技讲好中国故事。"]]}}]}, {"id": "history", "name": "历史", "badge": "中外历史纲要上/下", "examTime": "1月8日 14:30–15:30 (60分钟)", "color": "#b45309", "tip": "零基础保过策略：抓住“时间节点 + 制度名称 + 影响句”。材料题先从题干材料中找关键句提炼概括，再补一句历史意义。", "sections": [{"title": "中国古代史时间轴（纲要上）", "bullets": ["<strong>先秦：</strong>分封制与宗法制；百家争鸣、商鞅变法。", "<strong>秦汉：</strong>前221年秦统一（皇帝制、郡县制）；汉武帝“推恩令”、独尊儒术、丝绸之路。", "<strong>隋唐：</strong><strong>三省六部制</strong>与<strong>科举制</strong>；贞观之治、开元盛世。", "<strong>宋元明清：</strong>宋代商品经济繁荣（交子）；元朝设<strong>行省制度</strong>；明废丞相设内阁；清设<strong>军机处</strong>标志君主专制达顶峰。"]}, {"title": "中国近现代史重大节点（纲要上）", "table": {"head": ["年份", "重大事件", "核心意义"], "rows": [["1840–1842", "鸦片战争 & 《南京条约》", "开始沦为半殖民地半封建社会"], ["1894–1895", "甲午战争 & 《马关条约》", "半殖民地化程度大大加深"], ["1911", "辛亥革命", "推翻清朝，终结两千多年君主专制"], ["1919", "五四运动", "新民主主义革命开端"], ["1921", "中共一大", "中国共产党成立，革命面貌焕然一新"], ["1937–1945", "全民族抗日战争胜利", "反抗外敌入侵第一次完全胜利"], ["1949", "中华人民共和国成立", "人民当家作主，进入新纪元"], ["1978", "十一届三中全会", "开启改革开放和现代化建设新时期"]]}}, {"title": "世界史近代节点 + 纲要下新增重点（亚非拉独立 & 当代格局）", "fullSpan": true, "bullets": ["<strong>世界近代转型：</strong>新航路开辟（世界连为整体）；文艺复兴（人文主义）与启蒙运动（理性主义）；英国《权利法案》（君主立宪）、美国1787年宪法（三权分立）；第一次工业革命（英国、蒸汽机）、第二次工业革命（电与内燃机）。", "<strong>1917年俄国十月革命：</strong>建立世界上第一个社会主义国家。", "<strong>亚非拉民族独立运动（纲要下重点）：</strong>二战后殖民体系迅速崩溃——亚洲（如1947年印度独立）、非洲（如1960年“非洲年”众多国家独立）、拉丁美洲（如古巴革命等），发展中国家作为新兴政治力量登上国际舞台。", "<strong>当代世界格局（纲要下重点）：</strong>二战后形成美苏冷战两极格局；1991年苏联解体标志两极格局瓦解，<strong>世界多极化趋势加强</strong>；经济全球化与区域集团化曲折发展，<strong>和平、发展、合作、共赢</strong>是当今时代潮流。"]}]}, {"id": "geography", "name": "地理", "badge": "必修一/二", "examTime": "1月9日 16:10–17:10 (60分钟)", "color": "#0d9488", "tip": "零基础保过策略：地理选择题重自然常识，综合题靠固定角度抽屉得分。把下面大气分层、海水、植被土壤、自然灾害、人口全部过一遍！", "sections": [{"title": "必修一新增补齐：大气组成与分层 / 海水性质与运动", "bullets": ["<strong>大气组成：</strong>干洁空气主要是氮气（约78%）和氧气（约21%）；二氧化碳吸热保温，水汽与杂质是成云致雨条件。", "<strong>大气垂直分层：</strong><strong>对流层</strong>（云雨雷电天气多变，随高度气温降低）；<strong>平流层</strong>（有<strong>臭氧层</strong>吸收紫外线，利于高空飞行）；高层大气（有电离层反射无线电波）。", "<strong>海水性质：</strong>表层水温一般从赤道向两极递减；副热带海区蒸发大于降水，<strong>盐度最高</strong>；海水密度大致随纬度升高而增大。", "<strong>海水运动：</strong>波浪、潮汐与洋流。<strong>暖流</strong>对沿岸<strong>增温增湿</strong>，<strong>寒流</strong>对沿岸<strong>降温减湿</strong>。"]}, {"title": "植被与土壤 / 自然灾害 / 人口分布与迁移", "bullets": ["<strong>植被与土壤：</strong>气候决定植被（如亚热带季风→常绿阔叶林）。土壤组成含矿物质、有机质、水分、空气；<strong>有机质（腐殖质）含量</strong>是衡量土壤肥力的重要标志。", "<strong>常见自然灾害：</strong>气象灾害（旱涝、台风、寒潮——我国东部季风区最常见<strong>旱涝</strong>）；地质灾害（地震、滑坡、泥石流）。地震室内避险：躲坚固桌下护头，<strong>绝不乘电梯</strong>。", "<strong>人口分布与迁移：</strong>世界人口集中在<strong>中低纬度沿海平原</strong>。推动人口迁移（尤其是农村→城市）最主要的是<strong>经济因素</strong>（就业机会与收入水平）。"]}, {"title": "地球运动 / 水循环 / 地貌（基础速查）", "bullets": ["<strong>自转与公转：</strong>自转产生昼夜交替与时差（东早西晚）；公转产生四季更替与昼夜长短变化。", "<strong>热力环流：</strong>受热气流上升→近地面低压（阴雨）；冷却气流下沉→近地面高压（晴朗）。", "<strong>水循环与地貌：</strong>人类影响最大的是<strong>地表径流</strong>；流水堆积形成三角洲、冲积扇，风力堆积形成沙丘。"]}, {"title": "必修二：人文地理综合题 5 大答题角度", "table": {"head": ["题型", "必答关键词角度"], "rows": [["农业区位", "自然：气候/地形/水源/土壤；社会：市场/交通/劳动力/政策/科技。"], ["工业区位", "原料能源、水源、土地；市场、交通、劳动力、科技、政策、环保。"], ["交通建设意义", "完善交通网；促进资源开发与经济发展；带动旅游；方便居民出行。"], ["城市化问题/对策", "拥堵/住房/污染；发展公交、建卫星城/新区、治理污染、完善基建。"], ["可持续发展", "经济、社会、生态协调发展；清洁生产、循环经济、节能减排。"]]}}]}, {"id": "biology", "name": "生物学", "badge": "必修1/2", "examTime": "1月9日 14:30–15:30 (60分钟)", "color": "#16a34a", "tip": "零基础保过策略：生物概念清晰、几乎没有复杂计算，把跨膜运输、酶、光合呼吸、伴性遗传和变异记住就非常稳。", "sections": [{"title": "必修1：细胞结构 / 物质跨膜运输 / 酶的特性", "bullets": ["<strong>原核 vs 真核：</strong>最大区别是有无<strong>以核膜为界限的细胞核</strong>（原核只有核糖体）。", "<strong>高频细胞器：</strong>线粒体（有氧呼吸主要场所）、叶绿体（光合场所）、核糖体（合成蛋白质）。", "<strong>物质跨膜运输：</strong>细胞膜基本支架是<strong>磷脂双分子层</strong>。被动运输（自由扩散、协助扩散）＝顺浓度、不耗能；<strong>主动运输</strong>＝逆浓度、需载体、耗 ATP。", "<strong>酶的特性：</strong>本质绝大多数是<strong>蛋白质</strong>；三大特性：<strong>高效性、专一性、作用条件较温和</strong>（高温/过酸/过碱会永久失活）。"]}, {"title": "光合作用 / 细胞呼吸 / 细胞分裂", "bullets": ["<strong>ATP：</strong>直接能源物质（主要能源是糖类）。", "<strong>光合作用：</strong>光反应（类囊体薄膜，产 O₂、ATP）；暗反应（叶绿体基质，固定 CO₂ 生成有机物）。", "<strong>呼吸作用：</strong>有氧呼吸第一阶段在细胞质基质，二、三阶段在线粒体。", "<strong>分裂区别：</strong>有丝分裂染色体数目<strong>不变</strong>；减数分裂产生生殖细胞，染色体数目<strong>减半</strong>。"]}, {"title": "必修2：遗传定律 & 伴性遗传", "bullets": ["<strong>分离定律：</strong>Aa 自交→基因型 1:2:1，表型 <strong>3:1</strong>；测交 Aa×aa→1:1。", "<strong>自由组合定律：</strong>AaBb 自交→表型 <strong>9:3:3:1</strong>。", "<strong>伴性遗传（常考伴X隐性）：</strong>如红绿色盲、血友病，特点是<strong>男性患者多于女性</strong>、常表现为隔代交叉遗传。", "<strong>DNA 复制与表达：</strong>半保留复制，碱基配对 A–T、G–C。转录（细胞核，DNA→mRNA），翻译（核糖体，mRNA→蛋白质）。"]}, {"title": "基因突变、染色体变异 & 生物进化", "bullets": ["<strong>基因突变：</strong>DNA 碱基对的替换、增添或缺失引起基因结构改变，是新基因产生途径和变异的<strong>根本来源</strong>。", "<strong>染色体变异：</strong>分结构变异与数目变异（如 <strong>21三体综合征</strong> 多了一条 21 号染色体）。", "<strong>进化基础：</strong>进化的基本单位是<strong>种群</strong>，实质是种群基因频率的定向改变，新物种形成的必要条件是<strong>生殖隔离</strong>。"]}]}, {"id": "it", "name": "信息技术", "badge": "合卷机考 · 必修1/2", "examTime": "1月11日–14日（与通用技术合卷60分钟）", "color": "#4f46e5", "tip": "机考提示：信息技术与通用技术合卷上机考（共100分，60分钟），先把二进制换算、流程图符号、安全常识和 Python 基础读结果稳稳拿下！", "sections": [{"title": "Python 基础语法速查", "formula": "for i in range(1, 5):  # 生成 1, 2, 3, 4（左闭右开！）\n    s = s + i\nprint(7 // 2, 7 % 2)   # 输出: 3 1（整除与取余）", "bullets": ["<strong>运算符：</strong><code>//</code> 整除、<code>%</code> 取余、<code>**</code> 幂运算、<code>==</code> 判相等（<code>=</code> 是赋值）。", "<strong>常见类型：</strong>int 整数、float 浮点、str 字符串、list 列表（下标从 <strong>0</strong> 开始）。", "<strong>常用函数：</strong><code>len()</code> 测长度、<code>input()</code> 返回字符串、<code>int()</code> 转整数。"]}, {"title": "流程图 / 进制 / 存储 / 安全与 AI", "bullets": ["<strong>三大基本结构：</strong>顺序、分支（选择）、循环结构。", "<strong>流程图符号：</strong>圆角矩形（起止）、平行四边形（输入/输出）、矩形（处理）、菱形（条件判断）。", "<strong>进制与存储：</strong>二进制按权展开转十进制（1010₂ = 10）；1 Byte = 8 bit，1 KB = 1024 B。", "<strong>信息安全与 AI：</strong>强密码组合、不点陌生链接、定期备份；AI 常见应用有人脸识别、语音识别、机器翻译。"]}]}, {"id": "gt", "name": "通用技术", "badge": "合卷机考 · 必修1/2", "examTime": "1月11日–14日（与信息技术合卷60分钟）", "color": "#0f766e", "tip": "机考提示：通用技术贴近生活常识，记住三视图对齐口诀、结构稳定三要素和开环/闭环控制，非常容易得分！", "sections": [{"title": "设计流程 / 三视图 / 结构稳定性与强度", "bullets": ["<strong>设计一般过程：</strong>发现明确问题 → 制定方案 → 制作模型或原型 → 测试评估优化 → 编写说明书。", "<strong>三视图口诀：</strong>主俯<strong>长对正</strong>、主左<strong>高平齐</strong>、俯左<strong>宽相等</strong>；看不见轮廓线画<strong>虚线</strong>。", "<strong>稳定性影响因素：</strong>重心越低越稳、支撑面积越大越稳、三角形结构最稳定。", "<strong>强度与连接：</strong>形状、材料、连接方式（铰连接可转动如剪刀；刚连接不可转动如焊接）。"]}, {"title": "流程 / 系统 / 控制基础", "bullets": ["<strong>流程优化：</strong>无依赖环节可<strong>并行执行</strong>缩短耗时；涉及安全规律的时序不可颠倒（如先断电再维修）。", "<strong>系统特性：</strong>整体性、相关性、目的性、动态性、环境适应性。", "<strong>开环 vs 闭环控制：</strong>开环无反馈（普通声控灯、定时电风扇）；闭环有传感器检测并反馈调节（恒温空调、水箱浮球阀）。"]}]}, {"id": "english", "name": "英语", "badge": "无需重点复习 · 不含听力", "examTime": "1月10日 08:30–10:00 (90分钟)", "color": "#7c3aed", "tip": "根据你的情况，英语底子很好且本次安徽合格考外语明确【不含听力】，无需安排日常刷题！考前只需看一眼下面书信格式即可。", "sections": [{"title": "考前轻量提醒（仅看 1 分钟即可）", "fullSpan": true, "formula": "Dear [Name / Sir or Madam],\n\nI am writing to [invite you to... / ask for your help... / thank you for...].\nFirst of all, ... What's more, ... Besides, ...\nLooking forward to your early reply.\n\nYours sincerely,\nLi Hua", "bullets": ["本次考试 <strong>不含听力</strong>，90 分钟全为笔试读写与语法写作。", "把宝贵的 18 天时间全部留给语文、数学、物理、化学、政史地生与技术合卷！"]}]}];
+const PAPER_GUIDES = {"chinese": {"mode": "笔试 · 90分钟 · 100分", "qtypes": "常见卷型参考：现代文阅读、古诗文阅读与默写、语言文字运用、写作", "focus": "必修上/下基础篇目、高频古诗文默写、阅读概括与完整规范作文。", "passTip": "默写是固定分，作文一定要写完，现代文阅读分点作答！"}, "math": {"mode": "笔试 · 90分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 填空题 + 解答题（基础计算为主）", "focus": "必修一/二（不含导数与圆锥曲线）：集合、复数、向量、函数、三角、立几、统计概率。", "passTip": "先抓集合、复数、向量、求函数值、特殊角三角、古典概型与几何体体积。"}, "physics": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 填空/基础实验/简答计算", "focus": "必修一/二/三：运动与牛顿定律、平抛圆周、功与能、电场电路、磁场电磁感应、电磁波与能源。", "passTip": "先拿概念辨析题与一步基础公式题，统一国际单位。"}, "chemistry": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 填空/实验现象/方程式/简答", "focus": "必修一/二：物质的量、离子氧化还原、元素化合物、周期律、原电池热能速率、有机入门与可持续发展。", "passTip": "记牢特征颜色现象、基本换算公式、周期律方向和环保常识。"}, "politics": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 材料分析/主观简答", "focus": "必修1–4：中特、经济与社会、政治与法治、哲学与文化。", "passTip": "选择题剔除绝对化选项；大题分点写“主语+踩分词+材料”。"}, "history": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 材料解析/简答", "focus": "纲要上/下：中国古代制度、近现代重大节点、世界史、亚非拉独立与当代世界格局。", "passTip": "用时间轴定位朝代/世纪，材料题先抄材料关键词再补历史意义。"}, "geography": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 读图综合/材料简答", "focus": "必修一/二：大气分层、海水、植被土壤、自然灾害、人口、区位与可持续发展。", "passTip": "自然原理记规律，人文综合题套“自然条件+社会经济条件”分条作答。"}, "biology": {"mode": "笔试 · 60分钟 · 100分", "qtypes": "常见卷型参考：选择题 + 填空/识图与简答", "focus": "必修1/2：细胞、跨膜运输、酶、光合呼吸、遗传定律、伴性遗传、突变与染色体变异、进化。", "passTip": "重点区分易混概念与比值（3:1、9:3:3:1），看清细胞器名称。"}, "it": {"mode": "上机合卷 · 共60分钟 · 共100分", "qtypes": "常见卷型参考：与通用技术合卷机考（以选择题与基础应用题为主）", "focus": "Python 基础、流程图、二进制换算、存储单位、信息安全与 AI 常识。", "passTip": "先做进制换算、流程图与安全常识题，稳拿基础分。"}, "gt": {"mode": "上机合卷 · 共60分钟 · 共100分", "qtypes": "常见卷型参考：与信息技术合卷机考（以选择题与识图分析题为主）", "focus": "设计流程、三视图、结构稳定性与强度、流程/系统/控制基础。", "passTip": "牢记三视图口诀、三角形稳定、有反馈即闭环控制。"}, "english": {"mode": "笔试（不含听力）· 90分钟 · 100分", "qtypes": "常见卷型参考：无听力！阅读、完形/七选五、语法填空、应用文写作", "focus": "无需重点复习；考前熟悉不含听力说明与书信格式即可。", "passTip": "利用英语优势直接稳过，把备考时间分配给其余科目。"}};
+const QUIZ_QUESTIONS = [{"id": "cn1", "subject": "语文", "q": "《劝学》中强调坚持不懈、雕刻金属也能镂刻的句子是？", "opts": ["木受绳则直，金就砺则利", "锲而不舍，金石可镂", "积土成山，风雨兴焉", "青，取之于蓝，而青于蓝"], "ans": 1, "exp": "“锲而不舍，金石可镂”直接强调坚持不懈的作用，默写注意“锲”“镂”。"}, {"id": "cn2", "subject": "语文", "q": "“师者，所以传道受业解惑也”中的“受”在现代汉语中通什么字？", "opts": ["收", "授", "手", "守"], "ans": 1, "exp": "“受”通“授”，意为传授，文言文默写必须写原字“受”。"}, {"id": "cn3", "subject": "语文", "q": "《登高》中“无边落木萧萧下”的下一句是？", "opts": ["千里江陵一日还", "不尽长江滚滚来", "大江东去浪淘尽", "烟波江上使人愁"], "ans": 1, "exp": "杜甫《登高》名句为“无边落木萧萧下，不尽长江滚滚来”。"}, {"id": "cn4", "subject": "语文", "q": "文言句子“蚓无爪牙之利，筋骨之强”属于哪种特殊句式？", "opts": ["被动句", "判断句", "定语后置句", "宾语前置句"], "ans": 2, "exp": "中心词在前、定语在后，是典型的“中心词+之+定语”定语后置句。"}, {"id": "cn5", "subject": "语文", "q": "现代文阅读中，位于文章中间、既总结上文又引出下文的段落，结构作用是？", "opts": ["开篇点题", "承上启下（过渡）", "首尾呼应", "升华主旨"], "ans": 1, "exp": "连接上下文的中间段最标准答题词就是“承上启下（过渡）”。"}, {"id": "cn6", "subject": "语文", "q": "下列繁简字转换中，完全正确的一项是？", "opts": ["頭髮 → 头發", "裡面 → 里面", "後面 → 後面", "乾燥 → 幹燥"], "ans": 1, "exp": "“裡面”规范简体是“里面”，其余应为“头发”“后面”“干燥”。"}, {"id": "cn7", "subject": "语文", "q": "《沁园春·长沙》中“恰同学少年，风华正茂”的下一句是？", "opts": ["怅寥廓，问苍茫大地", "书生意气，挥斥方遒", "鹰击长空，鱼翔浅底", "到中流击水，浪遏飞舟"], "ans": 1, "exp": "下句是“书生意气，挥斥方遒”，展现青年豪情。"}, {"id": "cn8", "subject": "语文", "q": "《短歌行》“譬如朝露，去日苦多”中，“譬”字应注意不要错写成？", "opts": ["避", "壁", "臂", "比"], "ans": 0, "exp": "“譬”是比喻的意思，常易误写为“避”。"}, {"id": "cn9", "subject": "语文", "q": "《归园田居（其一）》中“羁鸟恋旧林”的下一句是？", "opts": ["开荒南野际", "池鱼思故渊", "暧暧远人村", "复得返自然"], "ans": 1, "exp": "陶渊明名句“羁鸟恋旧林，池鱼思故渊”表达归隐之志。"}, {"id": "cn10", "subject": "语文", "q": "《梦游天姥吟留别》中表现李白蔑视权贵的名句是？", "opts": ["安能摧眉折腰事权贵，使我不得开心颜！", "青冥浩荡不见底，日月照耀金银台", "天生我材必有用，千金散尽还复来", "长风破浪会有时，直挂云帆济沧海"], "ans": 0, "exp": "注意“摧”是提手旁，不要错写成“催”。"}, {"id": "cn11", "subject": "语文", "q": "《琵琶行》中“千呼万唤始出来”的下一句是？", "opts": ["此时无声胜有声", "犹抱琵琶半遮面", "相逢何必曾相识", "枫叶荻花秋瑟瑟"], "ans": 1, "exp": "“犹抱琵琶半遮面”细腻写出琵琶女初出时的含蓄神态。"}, {"id": "cn12", "subject": "语文", "q": "《念奴娇·赤壁怀古》“人生如梦，一尊还酹江月”中，“尊”字是？", "opts": ["尊敬", "通“樽”，酒杯", "尊贵", "通“遵”"], "ans": 1, "exp": "此处“尊”通“樽”，默写必须写原字“尊”。"}, {"id": "cn13", "subject": "语文", "q": "《永遇乐·京口北固亭怀古》的作者是？", "opts": ["苏轼", "李清照", "辛弃疾", "陆游"], "ans": 2, "exp": "该词为南宋豪放派词人辛弃疾的代表作。"}, {"id": "cn14", "subject": "语文", "q": "《声声慢》开头连用七组叠词的句子是？", "opts": ["梧桐更兼细雨", "寻寻觅觅，冷冷清清，凄凄惨惨戚戚", "这次第，怎一个愁字了得", "满地黄花堆积"], "ans": 1, "exp": "“寻寻觅觅，冷冷清清，凄凄惨惨戚戚”是李清照叠词典范。"}, {"id": "cn15", "subject": "语文", "q": "《赤壁赋》中感叹人生短暂、宇宙无穷的句子是？", "opts": ["寄蜉蝣于天地，渺沧海之一粟", "大江东去，浪淘尽", "六国破灭，非兵不利", "居安思危，戒奢以俭"], "ans": 0, "exp": "注意“蜉蝣”均为虫字旁，“粟”不要错写成“栗”。"}, {"id": "cn16", "subject": "语文", "q": "《阿房宫赋》中“后人哀之而不鉴之”中“鉴”的意思是？", "opts": ["欣赏", "以……为鉴（吸取教训）", "赞美", "抛弃"], "ans": 1, "exp": "“鉴”意为借鉴、以之为镜吸取历史教训。"}, {"id": "cn17", "subject": "语文", "q": "《六国论》开篇提出的中心论点是？", "opts": ["六国破灭，非兵不利，战不善，弊在赂秦", "居安思危，戒奢以俭", "古之学者必有师", "师不必贤于弟子"], "ans": 0, "exp": "苏洵开篇直陈“弊在赂秦”，注意“弊”别写成“蔽”。"}, {"id": "cn18", "subject": "语文", "q": "《登岳阳楼》“吴楚东南坼，乾坤日夜浮”中“坼”字的偏旁是？", "opts": ["提手旁（扌）", "提土旁（土）", "三点水（氵）", "木字旁（木）"], "ans": 1, "exp": "“坼”意为分裂，是提土旁，切勿写成“拆”。"}, {"id": "cn19", "subject": "语文", "q": "《静女》中“爱而不见，搔首踟蹰”的“爱”通什么字？", "opts": ["喜爱", "薆（隐藏）", "哀", "挨"], "ans": 1, "exp": "“爱”通“薆”，意为隐藏；“见”通“现”。"}, {"id": "cn20", "subject": "语文", "q": "《劝学》“则知明而行无过矣”中，“知”字的正确书写与含义是？", "opts": ["写“智”，智慧", "写“知”，通“智”（智慧）", "写“之”，代词", "写“至”，达到"], "ans": 1, "exp": "默写必须写教材原字“知”，它通“智”意为智慧。"}, {"id": "ma1", "subject": "数学", "q": "已知集合 A = {1, 2, 3}，B = {2, 3, 4}，则 A ∩ B = ？", "opts": ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}", "∅"], "ans": 1, "exp": "交集表示两集合的公共元素，即 {2, 3}。"}, {"id": "ma2", "subject": "数学", "q": "已知集合 A = {1, 2}，B = {2, 3}，则 A ∪ B = ？", "opts": ["{2}", "{1, 2, 3}", "{1, 3}", "∅"], "ans": 1, "exp": "并集把两个集合的所有元素合并去重，得到 {1, 2, 3}。"}, {"id": "ma3", "subject": "数学", "q": "复数 z = 3 - 4i 的模长 |z| 等于多少？", "opts": ["1", "5", "7", "25"], "ans": 1, "exp": "|z| = √(3² + (-4)²) = √25 = 5。"}, {"id": "ma4", "subject": "数学", "q": "复数 z = 2 + 5i 的虚部是？", "opts": ["2", "5", "5i", "-5"], "ans": 1, "exp": "复数 a+bi 的虚部是实数 b，不含虚数单位 i。"}, {"id": "ma5", "subject": "数学", "q": "已知向量 a = (1, 2)，b = (2, x)，若 a ⊥ b，则 x = ？", "opts": ["-1", "1", "4", "-4"], "ans": 0, "exp": "向量垂直满足数量积为 0：1×2 + 2x = 0，解得 x = -1。"}, {"id": "ma6", "subject": "数学", "q": "已知向量 a = (2, 1)，b = (4, y)，若 a ∥ b，则 y = ？", "opts": ["1", "2", "4", "8"], "ans": 1, "exp": "向量平行满足 x₁y₂ - x₂y₁ = 0：2y - 4×1 = 0，得 y = 2。"}, {"id": "ma7", "subject": "数学", "q": "已知函数 f(x) = 2x + 3，则 f(4) 的值为？", "opts": ["7", "9", "11", "14"], "ans": 2, "exp": "直接把 x=4 代入：2×4 + 3 = 11。"}, {"id": "ma8", "subject": "数学", "q": "函数 f(x) = 1 / (x - 2) 的定义域是？", "opts": ["x ≠ 0", "x ≠ 2", "x > 2", "x ≥ 2"], "ans": 1, "exp": "分母不能为零，故 x - 2 ≠ 0，即 x ≠ 2。"}, {"id": "ma9", "subject": "数学", "q": "sin 30° + cos 60° 的值是？", "opts": ["1/2", "1", "√3/2", "√2"], "ans": 1, "exp": "sin30° = 1/2，cos60° = 1/2，相加等于 1。"}, {"id": "ma10", "subject": "数学", "q": "tan 45° 的值等于？", "opts": ["0", "1/2", "1", "√3"], "ans": 2, "exp": "特殊角三角函数：tan45° = 1。"}, {"id": "ma11", "subject": "数学", "q": "函数 y = 2sin(2x + π/3) 的最小正周期 T 为？", "opts": ["π/2", "π", "2π", "4π"], "ans": 1, "exp": "最小正周期 T = 2π / |ω| = 2π / 2 = π。"}, {"id": "ma12", "subject": "数学", "q": "log₂8 + log₃1 的值等于？", "opts": ["2", "3", "4", "8"], "ans": 1, "exp": "log₂8 = 3，log₃1 = 0，相加等于 3。"}, {"id": "ma13", "subject": "数学", "q": "2³ × 2² 的计算结果是？", "opts": ["2⁵", "2⁶", "4⁵", "4⁶"], "ans": 0, "exp": "同底数幂相乘，底数不变指数相加：3+2=5。"}, {"id": "ma14", "subject": "数学", "q": "“x > 2”是“x > 1”的什么条件？", "opts": ["充分不必要条件", "必要不充分条件", "充要条件", "既不充分也不必要"], "ans": 0, "exp": "小范围能推大范围，大范围推不出小范围，故为充分不必要条件。"}, {"id": "ma15", "subject": "数学", "q": "底面积为 6、高为 5 的圆锥，其体积 V 为？", "opts": ["10", "15", "30", "60"], "ans": 0, "exp": "锥体体积公式 V = ⅓Sh = ⅓ × 6 × 5 = 10。"}, {"id": "ma16", "subject": "数学", "q": "底面积为 4、高为 5 的圆柱，其体积 V 为？", "opts": ["10", "20", "40", "80"], "ans": 1, "exp": "柱体体积公式 V = Sh = 4 × 5 = 20。"}, {"id": "ma17", "subject": "数学", "q": "半径 R = 1 的球体，其表面积 S 为？", "opts": ["π", "2π", "4π", "4π/3"], "ans": 2, "exp": "球表面积公式 S = 4πR² = 4π×1² = 4π。"}, {"id": "ma18", "subject": "数学", "q": "抛掷一枚均匀硬币两次，两次都出现正面的概率是？", "opts": ["1/2", "1/3", "1/4", "3/4"], "ans": 2, "exp": "共 4 种等可能结果，两次正面占 1 种，概率为 1/4。"}, {"id": "ma19", "subject": "数学", "q": "袋中有 2 个红球和 3 个白球，随机摸 1 球是红球的概率为？", "opts": ["2/3", "2/5", "3/5", "1/2"], "ans": 1, "exp": "古典概型：红球数 2 除以总数 5，概率为 2/5。"}, {"id": "ma20", "subject": "数学", "q": "数据 2, 4, 6, 8 的平均数是？", "opts": ["4", "5", "6", "20"], "ans": 1, "exp": "(2+4+6+8) ÷ 4 = 20 ÷ 4 = 5。"}, {"id": "ph1", "subject": "物理", "q": "物体做自由落体运动（g取10 m/s²），下落 2 秒后的速度大小是？", "opts": ["10 m/s", "20 m/s", "30 m/s", "40 m/s"], "ans": 1, "exp": "自由落体 v = gt = 10 × 2 = 20 m/s。"}, {"id": "ph2", "subject": "物理", "q": "关于物体的惯性，下列说法正确的是？", "opts": ["速度越大惯性越大", "受力越大惯性越大", "惯性大小只与质量有关", "静止物体无惯性"], "ans": 2, "exp": "质量是惯性大小的唯一量度。"}, {"id": "ph3", "subject": "物理", "q": "平抛运动在竖直方向上的分运动是？", "opts": ["匀速直线运动", "自由落体运动", "匀速圆周运动", "匀减速直线运动"], "ans": 1, "exp": "平抛水平匀速、竖直自由落体。"}, {"id": "ph4", "subject": "物理", "q": "质量 2 kg 的物体速度为 3 m/s，其动能 Ek 为？", "opts": ["3 J", "6 J", "9 J", "18 J"], "ans": 2, "exp": "Ek = ½mv² = ½ × 2 × 9 = 9 J。"}, {"id": "ph5", "subject": "物理", "q": "电阻 R₁=4Ω、R₂=6Ω 串联，总电阻 R总 为？", "opts": ["2.4 Ω", "5 Ω", "10 Ω", "24 Ω"], "ans": 2, "exp": "串联总电阻等于各电阻之和，即 10 Ω。"}, {"id": "ph6", "subject": "物理", "q": "匀强电场间距 d=0.2m、电势差 U=10V，场强 E 为？", "opts": ["2 V/m", "20 V/m", "50 V/m", "100 V/m"], "ans": 2, "exp": "E = U / d = 10 / 0.2 = 50 V/m。"}, {"id": "ph7", "subject": "物理", "q": "一辆汽车由静止开始以 a=2 m/s² 匀加速运动 3s，末速度是？", "opts": ["2 m/s", "4 m/s", "6 m/s", "9 m/s"], "ans": 2, "exp": "v = v₀ + at = 0 + 2×3 = 6 m/s。"}, {"id": "ph8", "subject": "物理", "q": "牛顿第二定律的表达式是？", "opts": ["F = mv", "F合 = ma", "W = Fs", "P = UI"], "ans": 1, "exp": "物体加速度与合外力成正比、与质量成反比：F合 = ma。"}, {"id": "ph9", "subject": "物理", "q": "下列物理量中属于矢量（既有大小又有方向）的是？", "opts": ["时间", "路程", "质量", "位移"], "ans": 3, "exp": "位移有大小有方向是矢量，其余均为标量。"}, {"id": "ph10", "subject": "物理", "q": "电梯加速上升时，里面的人处于什么状态？", "opts": ["超重状态，重力变大", "超重状态，实际重力不变", "失重状态", "完全失重"], "ans": 1, "exp": "加速度向上为超重，但人的实际重力 mg 并没有改变。"}, {"id": "ph11", "subject": "物理", "q": "物体做匀速圆周运动时，向心力方向总是？", "opts": ["沿切线方向", "指向圆心", "背离圆心", "竖直向下"], "ans": 1, "exp": "向心力时刻指向圆心，只改变速度方向不改变大小。"}, {"id": "ph12", "subject": "物理", "q": "地球表面的物体受到的重力近似等于万有引力，对应的黄金代换式是？", "opts": ["GM = gR²", "GM = gR", "F = ma", "E = mc²"], "ans": 0, "exp": "由 mg = GMm/R² 约去 m 得 GM = gR²。"}, {"id": "ph13", "subject": "物理", "q": "用 10 N 的水平力推物体移动 5 m，该力做的功 W 是？", "opts": ["2 J", "15 J", "50 J", "100 J"], "ans": 2, "exp": "W = Fs = 10 × 5 = 50 J。"}, {"id": "ph14", "subject": "物理", "q": "机械能守恒定律的成立条件是？", "opts": ["物体受力平衡", "只有重力或弹力做功", "物体做匀速运动", "必须存在摩擦力"], "ans": 1, "exp": "只有重力或弹力做功、忽略阻力时机械能守恒。"}, {"id": "ph15", "subject": "物理", "q": "磁感线在磁体外部的指向规律是？", "opts": ["从 S 极出发回到 N 极", "从 N 极出发回到 S 极", "只向外发散", "平行于磁体内部"], "ans": 1, "exp": "磁体外部磁感线从 N 极指向 S 极，构成闭合曲线。"}, {"id": "ph16", "subject": "物理", "q": "在匀强磁场中，通电直导线与磁场方向平行时，所受安培力大小为？", "opts": ["最大值 BIL", "0", "BIL/2", "无法确定"], "ans": 1, "exp": "导线与磁感线平行（θ=0°）时，不受安培力，F=0。"}, {"id": "ph17", "subject": "物理", "q": "产生感应电流的条件是？", "opts": ["导体只要放在磁场中", "闭合回路的磁通量发生变化", "电路断开", "电流保持恒定"], "ans": 1, "exp": "电磁感应核心条件：闭合电路 + 磁通量发生变化。"}, {"id": "ph18", "subject": "物理", "q": "关于电磁波，下列说法正确的是？", "opts": ["传播必须依靠空气", "可以在真空中传播", "频率越高波长越长", "速度远小于光速"], "ans": 1, "exp": "电磁波可在真空中传播，真空中波速等于光速 c。"}, {"id": "ph19", "subject": "物理", "q": "下列属于可再生能源的是？", "opts": ["煤炭", "石油", "天然气", "太阳能"], "ans": 3, "exp": "太阳能、风能、水能可不断补充，属于可再生能源。"}, {"id": "ph20", "subject": "物理", "q": "闭合电路欧姆定律公式 I = E / (R + r) 中，r 代表？", "opts": ["外电阻", "电源内阻", "电流", "电动势"], "ans": 1, "exp": "E 是电源电动势，R 是外电阻，r 是电源内阻。"}, {"id": "ch1", "subject": "化学", "q": "标准状况下，22.4 L 氧气的物质的量是多少？", "opts": ["0.5 mol", "1 mol", "2 mol", "32 mol"], "ans": 1, "exp": "n = V / Vₘ = 22.4 / 22.4 = 1 mol。"}, {"id": "ch2", "subject": "化学", "q": "检验溶液中是否含有 Fe³⁺，最常用的试剂及其现象是？", "opts": ["加 KSCN 溶液变血红色", "加 NaOH 变蓝", "加石蕊变红", "通 CO₂ 变浑浊"], "ans": 0, "exp": "Fe³⁺ 遇 KSCN 溶液立即显血红色。"}, {"id": "ch3", "subject": "化学", "q": "同周期主族元素从左到右，通常发生的变化是？", "opts": ["原子半径增大", "金属性增强", "非金属性增强", "失电子能力增强"], "ans": 2, "exp": "同周期从左到右原子半径减小，非金属性（得电子能力）增强。"}, {"id": "ch4", "subject": "化学", "q": "区分溶液和胶体最简单的物理方法是？", "opts": ["观察颜色", "测密度", "丁达尔效应", "过滤"], "ans": 2, "exp": "光束通过胶体产生光亮通路即丁达尔效应。"}, {"id": "ch5", "subject": "化学", "q": "含有碳碳双键、能使溴水褪色的有机物是？", "opts": ["甲烷 CH₄", "乙烯 CH₂=CH₂", "乙醇 CH₃CH₂OH", "乙酸 CH₃COOH"], "ans": 1, "exp": "乙烯含碳碳双键，与溴发生加成反应使溴水褪色。"}, {"id": "ch6", "subject": "化学", "q": "氧化还原反应中，元素化合价升高的物质发生了什么反应？", "opts": ["还原反应", "氧化反应", "分解反应", "中和反应"], "ans": 1, "exp": "口诀“升失氧，降得还”：化合价升高发生氧化反应。"}, {"id": "ch7", "subject": "化学", "q": "碳酸氢钠（NaHCO₃）的俗名是？", "opts": ["纯碱", "苏打", "小苏打", "火碱"], "ans": 2, "exp": "Na₂CO₃ 是纯碱/苏打，NaHCO₃ 是小苏打。"}, {"id": "ch8", "subject": "化学", "q": "既能与酸反应、又能与强碱 NaOH 溶液反应放 H₂ 的金属是？", "opts": ["铁", "铜", "铝", "银"], "ans": 2, "exp": "铝（Al）是典型的两性金属单质。"}, {"id": "ch9", "subject": "化学", "q": "氯气（Cl₂）溶于水生成的具有漂白和杀菌作用的物质是？", "opts": ["HCl", "HClO（次氯酸）", "NaCl", "O₂"], "ans": 1, "exp": "Cl₂ + H₂O ⇌ HCl + HClO，其中 HClO 具有强氧化漂白性。"}, {"id": "ch10", "subject": "化学", "q": "下列气体中能使品红溶液褪色、加热后又恢复红色的是？", "opts": ["CO₂", "SO₂", "O₂", "N₂"], "ans": 1, "exp": "SO₂ 的漂白具有可逆性，加热恢复红色。"}, {"id": "ch11", "subject": "化学", "q": "中学阶段唯一常见的碱性气体是？", "opts": ["Cl₂", "SO₂", "NH₃（氨气）", "HCl"], "ans": 2, "exp": "氨气（NH₃）能使湿润的红色石蕊试纸变蓝。"}, {"id": "ch12", "subject": "化学", "q": "关于酸雨的主要成因，下列说法正确的是？", "opts": ["大量排放 O₂", "主要与 SO₂ 和氮氧化物排放有关", "仅由 N₂ 引起", "与化石燃料燃烧无关"], "ans": 1, "exp": "SO₂ 和 NOₓ 溶于雨水形成硫酸型或硝酸型酸雨。"}, {"id": "ch13", "subject": "化学", "q": "原电池工作的能量转化形式是？", "opts": ["电能 → 化学能", "化学能 → 电能", "热能 → 光能", "机械能 → 化学能"], "ans": 1, "exp": "原电池把自发氧化还原反应的化学能直接转化为电能。"}, {"id": "ch14", "subject": "化学", "q": "在铜锌原电池（稀硫酸作电解液）中，较活泼的锌片作？", "opts": ["正极，发生还原反应", "负极，发生氧化反应", "正极，发生氧化反应", "不参与反应"], "ans": 1, "exp": "原电池中较活泼金属作负极，失电子发生氧化反应。"}, {"id": "ch15", "subject": "化学", "q": "下列反应中属于“放热反应”的是？", "opts": ["煤炭燃烧", "Ba(OH)₂·8H₂O 与 NH₄Cl 反应", "水蒸发", "高温分解石灰石"], "ans": 0, "exp": "所有燃烧反应、金属与酸反应、酸碱中和均放热。"}, {"id": "ch16", "subject": "化学", "q": "能加快某化学反应速率的常见措施是？", "opts": ["降低温度", "减小反应物浓度", "加入合适催化剂", "减小气体压强"], "ans": 2, "exp": "升温、加浓度、增大压强（气体）、使用催化剂均可加快反应速率。"}, {"id": "ch17", "subject": "化学", "q": "当可逆反应达到“化学平衡状态”时，下列说法正确的是？", "opts": ["反应彻底停止", "正反应速率等于逆反应速率", "所有物质浓度一定相等", "只生成不分解"], "ans": 1, "exp": "化学平衡是动态平衡，标志之一是 v(正) = v(逆) ≠ 0。"}, {"id": "ch18", "subject": "化学", "q": "甲烷（CH₄）与氯气在光照条件下的反应属于？", "opts": ["加成反应", "取代反应", "酯化反应", "水解反应"], "ans": 1, "exp": "甲烷分子中氢原子被氯原子替代，属于取代反应。"}, {"id": "ch19", "subject": "化学", "q": "乙醇和乙酸在浓硫酸加热条件下生成乙酸乙酯的反应叫？", "opts": ["加成反应", "聚合反应", "酯化反应", "裂化反应"], "ans": 2, "exp": "酸 + 醇 → 酯 + 水，是典型的酯化反应。"}, {"id": "ch20", "subject": "化学", "q": "下列做法最符合“绿色化学”与可持续发展理念的是？", "opts": ["直接排放工业废水", "随意丢弃废旧电池", "原子利用率100%、循环利用资源", "大量焚烧塑料垃圾"], "ans": 2, "exp": "绿色化学强调从源头减少污染、提高原子利用率。"}, {"id": "po1", "subject": "思想政治", "q": "我国的“根本政治制度”是？", "opts": ["基层群众自治制度", "人民代表大会制度", "民族区域自治制度", "多党合作和政治协商制度"], "ans": 1, "exp": "根本政治制度只有唯一一个：人民代表大会制度。"}, {"id": "po2", "subject": "思想政治", "q": "“两个毫不动摇”强调要同时支持哪两类经济？", "opts": ["农业与工业", "公有制经济与非公有制经济", "进口与出口", "线上与线下"], "ans": 1, "exp": "国企（公有制）与民企/私企（非公有制）都要支持。"}, {"id": "po3", "subject": "思想政治", "q": "五大新发展理念是创新、协调、绿色、开放和？", "opts": ["共享", "高效", "高速", "自由"], "ans": 0, "exp": "固定表述：创新、协调、绿色、开放、共享。"}, {"id": "po4", "subject": "思想政治", "q": "全面依法治国中，承担“严格执法”主要职责的是？", "opts": ["人民代表大会", "行政机关（政府）", "人民法院", "村民委员会"], "ans": 1, "exp": "科学立法（人大）、严格执法（政府）、公正司法（法检）、全民守法（公民）。"}, {"id": "po5", "subject": "思想政治", "q": "“物质决定意识”要求我们在实际工作中做到？", "opts": ["一切从实际出发、实事求是", "只凭主观愿望", "照搬他国做法", "消极等待"], "ans": 0, "exp": "物质决定意识的方法论就是一切从实际出发、实事求是。"}, {"id": "po6", "subject": "思想政治", "q": "对待中华优秀传统文化的正确态度是？", "opts": ["全盘否定", "原封不动照搬", "创造性转化、创新性发展", "只保留外国文化"], "ans": 2, "exp": "文化题高频踩分句：创造性转化、创新性发展。"}, {"id": "po7", "subject": "思想政治", "q": "中国特色社会主义最本质的特征是？", "opts": ["高速增长", "中国共产党领导", "单一市场经济", "外向出口"], "ans": 1, "exp": "必修1核心知识点：中国共产党领导是中特最本质特征。"}, {"id": "po8", "subject": "思想政治", "q": "社会主义市场经济中，起“决定性作用”的是？", "opts": ["行政命令", "市场", "计划指标", "个人喜好"], "ans": 1, "exp": "使市场在资源配置中起决定性作用，更好发挥政府作用。"}, {"id": "po9", "subject": "思想政治", "q": "政府用财政、利率等手段稳定物价、防止垄断，这属于？", "opts": ["宏观调控", "自由放任", "私下交易", "垄断定价"], "ans": 0, "exp": "宏观调控是“有为政府”弥补市场失灵的重要方式。"}, {"id": "po10", "subject": "思想政治", "q": "在我国，社区居民委员会和农村村民委员会属于？", "opts": ["最高权力机关", "基层群众性自治组织", "司法机关", "政府派出机关"], "ans": 1, "exp": "居委会、村委会是居民自我管理、自我服务的基层自治组织。"}, {"id": "po11", "subject": "思想政治", "q": "人民代表大会制度的组织和活动原则是？", "opts": ["三权分立", "民主集中制", "绝对平均主义", "个人独断"], "ans": 1, "exp": "民主集中制是人大制度的组织和活动原则。"}, {"id": "po12", "subject": "思想政治", "q": "我国的最高国家权力机关是？", "opts": ["国务院", "全国人民代表大会", "最高人民法院", "中国人民银行"], "ans": 1, "exp": "全国人民代表大会是我国最高国家权力机关。"}, {"id": "po13", "subject": "思想政治", "q": "全面依法治国的总目标是建设中国特色社会主义法治体系和？", "opts": ["社会主义法治国家", "无规则社会", "纯粹人治社会", "完全自由市场"], "ans": 0, "exp": "建设社会主义法治体系、建设社会主义法治国家。"}, {"id": "po14", "subject": "思想政治", "q": "公有制经济主要包括国有经济、集体经济以及混合所有制中的？", "opts": ["全部私营成分", "国有成分和集体成分", "外资全部", "个体户"], "ans": 1, "exp": "混合所有制中只有国有成分和集体成分属于公有制。"}, {"id": "po15", "subject": "思想政治", "q": "我国的分配制度是？", "opts": ["绝对平均分配", "按劳分配为主体、多种分配方式并存", "只按资本分配", "完全按需分配"], "ans": 1, "exp": "坚持按劳分配为主体、多种分配方式并存。"}, {"id": "po16", "subject": "思想政治", "q": "唯物辩证法的总特征是联系的观点和？", "opts": ["静止的观点", "孤立的观点", "发展的观点", "唯心的观点"], "ans": 2, "exp": "联系的观点和发展的观点是唯物辩证法的总特征。"}, {"id": "po17", "subject": "思想政治", "q": "“因地制宜、一把钥匙开一把锁”体现的哲学道理是？", "opts": ["矛盾具有特殊性，要具体问题具体分析", "否认矛盾存在", "静止不变看问题", "意识决定物质"], "ans": 0, "exp": "不同情况用不同方法，体现了具体问题具体分析。"}, {"id": "po18", "subject": "思想政治", "q": "“实践是检验认识的真理性的唯一标准”，这属于哪一哲学板块？", "opts": ["认识论", "唯心论", "形而上学", "宿命论"], "ans": 0, "exp": "实践与认识的关系是马克思主义认识论核心。"}, {"id": "po19", "subject": "思想政治", "q": "社会主义核心价值观在个人层面的要求是？", "opts": ["富强、民主、文明、和谐", "自由、平等、公正、法治", "爱国、敬业、诚信、友善", "团结、勤劳、勇敢、自强"], "ans": 2, "exp": "个人层面记住八个字：爱国、敬业、诚信、友善。"}, {"id": "po20", "subject": "思想政治", "q": "“坚持以人民为中心的发展思想”强调发展的根本目的是？", "opts": ["只追求GDP数字", "满足人民日益增长的美好生活需要", "减少公共服务", "忽视环境保护"], "ans": 1, "exp": "发展为了人民、发展依靠人民、发展成果由人民共享。"}, {"id": "hi1", "subject": "历史", "q": "中国历史上第一个统一的中央集权封建王朝是？", "opts": ["西周", "秦朝", "汉朝", "唐朝"], "ans": 1, "exp": "前221年秦统一六国，建立皇帝制与郡县制。"}, {"id": "hi2", "subject": "历史", "q": "隋唐时期逐步完善、影响后世千余年的选官制度是？", "opts": ["世官制", "察举制", "科举制", "九品中正制"], "ans": 2, "exp": "科举制通过考试选官，扩大了统治基础。"}, {"id": "hi3", "subject": "历史", "q": "标志中国开始沦为半殖民地半封建社会的战争是？", "opts": ["鸦片战争", "甲午战争", "八国联军侵华", "抗日战争"], "ans": 0, "exp": "1840年鸦片战争及《南京条约》是中国近代史开端。"}, {"id": "hi4", "subject": "历史", "q": "推翻清朝统治、结束两千多年君主专制制度的是？", "opts": ["洋务运动", "戊戌变法", "辛亥革命", "新文化运动"], "ans": 2, "exp": "1911年辛亥革命终结帝制，建立中华民国。"}, {"id": "hi5", "subject": "历史", "q": "开启我国改革开放和现代化建设新时期的会议是？", "opts": ["中共一大", "遵义会议", "十一届三中全会", "中共七大"], "ans": 2, "exp": "1978年十一届三中全会是新中国伟大转折。"}, {"id": "hi6", "subject": "历史", "q": "第一次工业革命最先开始于英国，代表性动力机是？", "opts": ["内燃机", "改良蒸汽机", "电动机", "发电机"], "ans": 1, "exp": "蒸汽机推动人类进入“蒸汽时代”。"}, {"id": "hi7", "subject": "历史", "q": "汉武帝为削弱诸侯王势力而推行的政策是？", "opts": ["分封制", "推恩令", "行省制", "八股取士"], "ans": 1, "exp": "“推恩令”巧妙分化诸侯王国，加强了中央集权。"}, {"id": "hi8", "subject": "历史", "q": "我国古代在地方设立“行省制度”的朝代是？", "opts": ["汉朝", "唐朝", "宋朝", "元朝"], "ans": 3, "exp": "元朝开创行省制度，是中国省制的开端。"}, {"id": "hi9", "subject": "历史", "q": "中国古代君主专制达到顶峰的标志是清朝设立了？", "opts": ["三省六部", "内阁", "军机处", "郡县"], "ans": 2, "exp": "雍正时期设军机处，皇权高度集中。"}, {"id": "hi10", "subject": "历史", "q": "1895年签订《马关条约》的战争是？", "opts": ["鸦片战争", "第二次鸦片战争", "甲午中日战争", "抗日战争"], "ans": 2, "exp": "甲午战败签《马关条约》，半殖民地化大大加深。"}, {"id": "hi11", "subject": "历史", "q": "1919年标志着中国新民主主义革命开端的事件是？", "opts": ["五四运动", "辛亥革命", "南昌起义", "长征"], "ans": 0, "exp": "五四运动中工人阶级开始登上政治舞台。"}, {"id": "hi12", "subject": "历史", "q": "中国近代以来反抗外敌入侵第一次取得完全胜利的战争是？", "opts": ["鸦片战争", "甲午战争", "全民族抗日战争", "中法战争"], "ans": 2, "exp": "1945年抗战胜利极大地提高了中国的国际地位。"}, {"id": "hi13", "subject": "历史", "q": "15—16世纪使世界开始连为一个整体的历史事件是？", "opts": ["文艺复兴", "新航路开辟", "冷战", "十月革命"], "ans": 1, "exp": "新航路开辟促使世界市场雏形出现。"}, {"id": "hi14", "subject": "历史", "q": "欧洲文艺复兴运动的核心思想是？", "opts": ["神权至上", "人文主义", "君权神授", "闭关锁国"], "ans": 1, "exp": "人文主义强调以人为中心而非以神为中心。"}, {"id": "hi15", "subject": "历史", "q": "英国资产阶级革命后通过《权利法案》确立的政体是？", "opts": ["君主专制", "君主立宪制", "总统共和制", "联邦制"], "ans": 1, "exp": "《权利法案》限制王权，议会权力至上。"}, {"id": "hi16", "subject": "历史", "q": "美国1787年宪法在权力分配上遵循的原则是？", "opts": ["皇权至上", "三权分立与制衡", "君主立宪", "议行合一"], "ans": 1, "exp": "立法、行政、司法三权分立、相互制衡。"}, {"id": "hi17", "subject": "历史", "q": "1917年建立世界上第一个社会主义国家的革命是？", "opts": ["法国大革命", "英国革命", "俄国十月革命", "美国独立战争"], "ans": 2, "exp": "十月革命把社会主义从理论变为现实。"}, {"id": "hi18", "subject": "历史", "q": "二战后，亚非拉民族独立运动高涨的典型例子是？", "opts": ["1947年印巴分治、印度独立", "英国光荣革命", "德意志统一", "罗马帝国建立"], "ans": 0, "exp": "印度独立与1960年“非洲年”等标志着世界殖民体系崩溃。"}, {"id": "hi19", "subject": "历史", "q": "1991年苏联解体对国际格局产生的最直接影响是？", "opts": ["两极格局瓦解，多极化趋势加强", "冷战全面开始", "凡尔赛体系确立", "世界重回殖民时代"], "ans": 0, "exp": "苏联解体结束了美苏两极格局。"}, {"id": "hi20", "subject": "历史", "q": "当代世界经济与政治发展的主要时代潮流是？", "opts": ["全面战争", "和平、发展、合作、共赢", "封闭隔绝", "殖民扩张"], "ans": 1, "exp": "全球化与多极化曲折前进，和平与发展仍是时代主题。"}, {"id": "ge1", "subject": "地理", "q": "热力环流中，地面受热处气流方向与近地面气压是？", "opts": ["上升、低压", "上升、高压", "下沉、低压", "下沉、高压"], "ans": 0, "exp": "空气受热上升，近地面形成低压，多阴雨天气。"}, {"id": "ge2", "subject": "地理", "q": "人类活动对水循环影响最大的环节是？", "opts": ["蒸发", "水汽输送", "降水", "地表径流"], "ans": 3, "exp": "修水库、跨流域调水均直接改变地表径流。"}, {"id": "ge3", "subject": "地理", "q": "河流入海口常形成的三角洲属于哪种外力作用？", "opts": ["风力侵蚀", "流水堆积", "冰川侵蚀", "海浪侵蚀"], "ans": 1, "exp": "流速减缓泥沙沉积形成三角洲。"}, {"id": "ge4", "subject": "地理", "q": "地球自转直接产生的地理现象是？", "opts": ["四季更替", "昼夜交替和时差", "昼夜长短变化", "极昼极夜"], "ans": 1, "exp": "自转引起昼夜交替与东早西晚的时差。"}, {"id": "ge5", "subject": "地理", "q": "缓解大城市交通拥堵与环境污染的合理做法是？", "opts": ["取消公交车", "发展公共交通与建卫星城", "工厂迁入市中心", "减少绿地"], "ans": 1, "exp": "发展公交与分散城市职能是最常见对策。"}, {"id": "ge6", "subject": "地理", "q": "评价农业区位时，属于“自然条件”的是？", "opts": ["市场", "交通", "气候与地形", "政策"], "ans": 2, "exp": "自然条件看气候、地形、水源、土壤。"}, {"id": "ge7", "subject": "地理", "q": "天气现象（云、雨、雪、雾）主要发生在大气的哪一层？", "opts": ["对流层", "平流层", "高层大气", "外逸层"], "ans": 0, "exp": "几乎全部水汽和杂质集中在对流层，天气复杂多变。"}, {"id": "ge8", "subject": "地理", "q": "能够大量吸收太阳紫外线、保护地球生命的臭氧层位于？", "opts": ["对流层", "平流层", "高层大气", "地壳"], "ans": 1, "exp": "平流层中臭氧层吸收紫外线，利于高空飞行。"}, {"id": "ge9", "subject": "地理", "q": "低纬干洁空气中占比最大的两种气体是？", "opts": ["氧气和二氧化碳", "氮气和氧气", "臭氧和氢气", "氩气和氦气"], "ans": 1, "exp": "氮气约占 78%，氧气约占 21%。"}, {"id": "ge10", "subject": "地理", "q": "世界大洋表层海水温度分布的一般规律是？", "opts": ["从赤道向两极递减", "从两极向赤道递减", "随深度增加而升高", "全球完全相同"], "ans": 0, "exp": "低纬获得太阳辐射多，水温从赤道向两极递减。"}, {"id": "ge11", "subject": "地理", "q": "海水盐度在副热带海区最高的主要原因是？", "opts": ["降水远大于蒸发", "蒸发量大于降水量", "大量河流汇入", "冰川融水多"], "ans": 1, "exp": "副热带晴天多、蒸发强于降水，盐度最高。"}, {"id": "ge12", "subject": "地理", "q": "下列属于暖流对沿岸气候影响的是？", "opts": ["降温减湿", "增温增湿", "无任何影响", "导致终年结冰"], "ans": 1, "exp": "暖流增温增湿，寒流降温减湿。"}, {"id": "ge13", "subject": "地理", "q": "植被能明显体现气候特征，我国南方亚热带地区典型植被是？", "opts": ["亚热带常绿阔叶林", "热带荒漠", "亚寒带针叶林", "苔原"], "ans": 0, "exp": "亚热带季风气候对应常绿阔叶林。"}, {"id": "ge14", "subject": "地理", "q": "决定土壤肥力高低的标志性成分是？", "opts": ["砾石大小", "有机质（腐殖质）含量", "空气比例", "风沙厚度"], "ans": 1, "exp": "有机质含量是衡量土壤肥力的重要指标。"}, {"id": "ge15", "subject": "地理", "q": "我国东部季风区最常见的气象灾害是？", "opts": ["地震与火山", "旱涝灾害", "海啸", "冰川泥石流"], "ans": 1, "exp": "夏季风强弱和进退不稳定易引发旱涝。"}, {"id": "ge16", "subject": "地理", "q": "发生地震时，在室内最正确的应急避险做法是？", "opts": ["乘电梯快速逃生", "躲在坚固桌下护头，震后有序撤离", "立即跳窗", "站在吊灯正下方"], "ans": 1, "exp": "震时切勿乘电梯，应就近护头避险。"}, {"id": "ge17", "subject": "地理", "q": "世界人口最稠密的地区主要分布在？", "opts": ["中低纬度沿海平原", "极地冰原", "高海拔山地", "热带沙漠"], "ans": 0, "exp": "气候温和、地形平坦、交通便利的中低纬沿海平原人口密集。"}, {"id": "ge18", "subject": "地理", "q": "通常推动发展中国家农村人口向城市迁移的最主要因素是？", "opts": ["经济因素（就业与收入）", "气候寒冷", "地震频发", "宗教冲突"], "ans": 0, "exp": "寻求更多就业机会和更高收入是最主要拉力。"}, {"id": "ge19", "subject": "地理", "q": "可持续发展追求的三大系统协调是？", "opts": ["经济、社会、生态", "农业、旅游、娱乐", "白天、黑夜、黄昏", "人口、住房、汽车"], "ans": 0, "exp": "生态、经济、社会三者协调发展。"}, {"id": "ge20", "subject": "地理", "q": "干旱地区发展农业时，最主要的限制性自然因素是？", "opts": ["光照", "水源", "昼夜温差", "土地面积"], "ans": 1, "exp": "西北等干旱地区降水稀少，水源是首要限制因素。"}, {"id": "bi1", "subject": "生物学", "q": "原核细胞与真核细胞最根本的区别在于？", "opts": ["有无细胞壁", "有无核糖体", "有无以核膜为界限的细胞核", "能否光合作用"], "ans": 2, "exp": "原核细胞无核膜包被的细胞核，但含有核糖体。"}, {"id": "bi2", "subject": "生物学", "q": "真核细胞进行有氧呼吸的主要场所是？", "opts": ["核糖体", "线粒体", "叶绿体", "高尔基体"], "ans": 1, "exp": "线粒体是细胞的“动力车间”。"}, {"id": "bi3", "subject": "生物学", "q": "杂合子 Aa 自交，后代显性性状与隐性性状之比约为？", "opts": ["1:1", "2:1", "3:1", "9:3:3:1"], "ans": 2, "exp": "分离定律：Aa×Aa 表型比例为 3:1。"}, {"id": "bi4", "subject": "生物学", "q": "DNA 双螺旋结构中的碱基配对原则是？", "opts": ["A—C，G—T", "A—T，G—C", "A—G，C—T", "A—U，G—C"], "ans": 1, "exp": "DNA 中 A 配 T、G 配 C（RNA 才用 U）。"}, {"id": "bi5", "subject": "生物学", "q": "以 DNA 一条链为模板合成 mRNA 的过程叫？", "opts": ["DNA复制", "转录", "翻译", "分裂"], "ans": 1, "exp": "转录主要在细胞核内进行，将 DNA 信息转至 mRNA。"}, {"id": "bi6", "subject": "生物学", "q": "现代生物进化理论认为，生物进化的基本单位是？", "opts": ["个体", "种群", "群落", "生态系统"], "ans": 1, "exp": "进化实质是种群基因频率的定向改变。"}, {"id": "bi7", "subject": "生物学", "q": "细胞膜的基本支架是？", "opts": ["磷脂双分子层", "糖原链", "纤维素", "淀粉颗粒"], "ans": 0, "exp": "流动镶嵌模型认为磷脂双分子层构成细胞膜基本支架。"}, {"id": "bi8", "subject": "生物学", "q": "水分子进出细胞主要通过被动运输，其共同特点是？", "opts": ["顺浓度梯度且不耗能", "逆浓度梯度且耗能", "必须破坏细胞膜", "只在死细胞发生"], "ans": 0, "exp": "自由扩散和协助扩散均顺浓度梯度、不消耗能量。"}, {"id": "bi9", "subject": "生物学", "q": "离子逆浓度梯度跨膜进入细胞、且消耗 ATP 的运输方式是？", "opts": ["自由扩散", "协助扩散", "主动运输", "渗透作用"], "ans": 2, "exp": "主动运输特点：逆浓度、需要载体、消耗能量。"}, {"id": "bi10", "subject": "生物学", "q": "绝大多数酶的化学本质是？", "opts": ["糖类", "蛋白质", "脂肪", "无机盐"], "ans": 1, "exp": "绝大多数酶是蛋白质，极少数酶是 RNA。"}, {"id": "bi11", "subject": "生物学", "q": "关于酶的特性，下列说法错误的是？", "opts": ["高效性", "专一性", "作用条件较温和", "高温下活性永久提高"], "ans": 3, "exp": "高温、过酸或过碱会破坏酶的空间结构导致永久失活。"}, {"id": "bi12", "subject": "生物学", "q": "细胞生命活动的直接能源物质是？", "opts": ["葡萄糖", "ATP", "脂肪", "蛋白质"], "ans": 1, "exp": "糖类是主要能源物质，ATP 是直接能源物质。"}, {"id": "bi13", "subject": "生物学", "q": "光合作用中光反应发生的场所是？", "opts": ["线粒体内膜", "叶绿体类囊体薄膜", "叶绿体基质", "细胞质基质"], "ans": 1, "exp": "光反应在类囊体薄膜产 O₂/ATP，暗反应在叶绿体基质进行。"}, {"id": "bi14", "subject": "生物学", "q": "能使产生的子细胞染色体数目减半的分裂方式是？", "opts": ["有丝分裂", "无丝分裂", "减数分裂", "细胞分化"], "ans": 2, "exp": "减数分裂产生生殖细胞，染色体数目减半。"}, {"id": "bi15", "subject": "生物学", "q": "人类红绿色盲属于伴 X 染色体隐性遗传病，其遗传特点是？", "opts": ["女性患者多于男性", "男性患者多于女性", "父传子不传女", "只有女性患病"], "ans": 1, "exp": "男性只有一条 X 染色体，只要带致病基因即患病。"}, {"id": "bi16", "subject": "生物学", "q": "双杂合子 AaBb 自交，符合自由组合定律时后代表型比例为？", "opts": ["3:1", "1:1", "9:3:3:1", "1:2:1"], "ans": 2, "exp": "自由组合定律经典自交表型比为 9:3:3:1。"}, {"id": "bi17", "subject": "生物学", "q": "DNA 分子复制的方式是？", "opts": ["全保留复制", "半保留复制", "随机断裂", "不需要模板"], "ans": 1, "exp": "子代 DNA 各含一条亲代链和一条新合成链。"}, {"id": "bi18", "subject": "生物学", "q": "DNA 分子中发生碱基对的替换、增添或缺失而引起的基因结构改变叫？", "opts": ["基因突变", "染色体易位", "细胞凋亡", "自然选择"], "ans": 0, "exp": "基因突变是新基因产生的途径，也是生物变异的根本来源。"}, {"id": "bi19", "subject": "生物学", "q": "21三体综合征属于哪种变异类型？", "opts": ["基因突变", "染色体数目变异", "基因重组", "不可遗传变异"], "ans": 1, "exp": "患者第21号染色体多了一条，属染色体数目变异。"}, {"id": "bi20", "subject": "生物学", "q": "新物种形成的必要条件是？", "opts": ["环境变冷", "产生生殖隔离", "个体体积变大", "温度升高"], "ans": 1, "exp": "隔离（尤其是生殖隔离）是新物种形成的标志与必要条件。"}, {"id": "it1", "subject": "信息技术", "q": "【机考】Python 运行 print(7 // 2, 7 % 2) 的输出是？", "opts": ["3.5 1", "3 1", "3 0.5", "4 1"], "ans": 1, "exp": "// 为整除得 3，% 为取余得 1。"}, {"id": "it2", "subject": "信息技术", "q": "【机考】s=0; for i in range(1,4): s+=i 运行后 s 为？", "opts": ["3", "6", "10", "4"], "ans": 1, "exp": "range(1,4) 生成 1、2、3，累加得 6。"}, {"id": "it3", "subject": "信息技术", "q": "【机考】二进制数 1010 转为十进制数是？", "opts": ["8", "10", "12", "14"], "ans": 1, "exp": "8 + 0 + 2 + 0 = 10。"}, {"id": "it4", "subject": "信息技术", "q": "【机考】流程图中用来表示“条件判断”的图形是？", "opts": ["矩形", "圆角矩形", "平行四边形", "菱形"], "ans": 3, "exp": "菱形表示判断，矩形表示处理。"}, {"id": "it5", "subject": "信息技术", "q": "【机考】1 KB 等于多少字节（Byte）？", "opts": ["8", "100", "1000", "1024"], "ans": 3, "exp": "计算机存储按 2¹⁰ 换算，1 KB = 1024 B。"}, {"id": "it6", "subject": "信息技术", "q": "【机考】以下密码最符合信息安全规范的是？", "opts": ["123456", "自己生日", "大小写字母+数字+符号组合", "姓名拼音"], "ans": 2, "exp": "混合字符长密码抗破解能力最强。"}, {"id": "it7", "subject": "信息技术", "q": "【机考】十进制数 13 转换为二进制数是？", "opts": ["1101", "1011", "1110", "1001"], "ans": 0, "exp": "8+4+0+1=13，对应二进制 1101。"}, {"id": "it8", "subject": "信息技术", "q": "【机考】Python 中列表 a = [10, 20, 30]，则 a[1] 的值是？", "opts": ["10", "20", "30", "报错"], "ans": 1, "exp": "Python 列表下标从 0 开始，a[1] 为第二个元素 20。"}, {"id": "it9", "subject": "信息技术", "q": "【机考】Python 中 2 ** 3 的结果是？", "opts": ["6", "8", "9", "5"], "ans": 1, "exp": "** 是幂运算符，2 的 3 次方等于 8。"}, {"id": "it10", "subject": "信息技术", "q": "【机考】函数 len(\"Anhui\") 的返回值是？", "opts": ["4", "5", "6", "0"], "ans": 1, "exp": "字符串 \"Anhui\" 共有 5 个字符。"}, {"id": "it11", "subject": "信息技术", "q": "【机考】在 Python 中，input() 函数接收到的用户输入默认是什么类型？", "opts": ["int 整数", "float 浮点", "str 字符串", "list 列表"], "ans": 2, "exp": "input() 返回值默认为 str 字符串，计算需转 int/float。"}, {"id": "it12", "subject": "信息技术", "q": "【机考】程序的三大基本控制结构不包括？", "opts": ["顺序结构", "分支结构", "循环结构", "网状结构"], "ans": 3, "exp": "三大基本结构为顺序、分支（选择）、循环。"}, {"id": "it13", "subject": "信息技术", "q": "【机考】流程图中圆角矩形表示什么含义？", "opts": ["开始/结束", "判断条件", "数据处理", "输入/输出"], "ans": 0, "exp": "圆角矩形（跑道形）专门表示流程起止。"}, {"id": "it14", "subject": "信息技术", "q": "【机考】1 Byte（字节）等于多少 bit（位）？", "opts": ["2", "4", "8", "16"], "ans": 2, "exp": "1 字节固定包含 8 个二进制位。"}, {"id": "it15", "subject": "信息技术", "q": "【机考】下列属于“人工智能（AI）”典型应用的是？", "opts": ["普通铅笔", "人脸识别与机器翻译", "纸质日历", "手动剪刀"], "ans": 1, "exp": "图像识别、语音识别、机器翻译均属 AI 应用。"}, {"id": "it16", "subject": "信息技术", "q": "【机考】收到陌生短信称“点击链接领奖金”，正确做法是？", "opts": ["马上填写银行卡", "不点击、不轻信、及时删除或核实", "转发给所有同学", "输入登录密码"], "ans": 1, "exp": "防范钓鱼诈骗，绝不随意点击陌生链接泄露隐私。"}, {"id": "it17", "subject": "信息技术", "q": "【机考】计算机中表示信息的最小单位是？", "opts": ["bit（位）", "Byte（字节）", "KB", "MB"], "ans": 0, "exp": "一个二进制位（bit）是最小信息单位。"}, {"id": "it18", "subject": "信息技术", "q": "【机考】Python 中判断两个值是否相等应使用哪个运算符？", "opts": ["=", "==", ":=", "!="], "ans": 1, "exp": "= 是赋值，== 才是判断是否相等。"}, {"id": "it19", "subject": "信息技术", "q": "【机考】保护个人重要数据防止硬盘损坏丢失的最佳习惯是？", "opts": ["从不关机", "定期进行异地或云端备份", "删除杀毒软件", "关掉防火墙"], "ans": 1, "exp": "定期备份是防范数据丢失最可靠的方法。"}, {"id": "it20", "subject": "信息技术", "q": "【机考】下列哪种扩展名通常代表 Python 源代码文件？", "opts": [".jpg", ".py", ".mp3", ".docx"], "ans": 1, "exp": ".py 是 Python 脚本文件的标准扩展名。"}, {"id": "gt1", "subject": "通用技术", "q": "【机考】三视图中，主视图与左视图必须满足？", "opts": ["长对正", "高平齐", "宽相等", "角度相等"], "ans": 1, "exp": "主俯长对正、主左高平齐、俯左宽相等。"}, {"id": "gt2", "subject": "通用技术", "q": "【机考】把晾衣架设计成“A字形”且底部加宽，主要是提高？", "opts": ["价格", "结构稳定性", "导电性", "重量"], "ans": 1, "exp": "降低重心、增大支撑面和利用三角形可提高稳定性。"}, {"id": "gt3", "subject": "通用技术", "q": "【机考】下列属于“闭环控制系统”的是？", "opts": ["定时电风扇", "自动保持设定温度的恒温空调", "手动台灯", "微波炉定时"], "ans": 1, "exp": "恒温空调有传感器检测温度并反馈调节。"}, {"id": "gt4", "subject": "通用技术", "q": "【机考】洗菜和电饭煲煮饭同时进行，这种流程优化叫？", "opts": ["串联执行", "并行执行", "取消环节", "颠倒顺序"], "ans": 1, "exp": "无先后依赖的环节并行处理可缩短总时间。"}, {"id": "gt5", "subject": "通用技术", "q": "【机考】“木桶理论（短板决定盛水量）”体现了系统的？", "opts": ["动态性", "环境适应性", "整体性与相关性", "随意性"], "ans": 2, "exp": "部分影响整体功能，体现整体性与相关性。"}, {"id": "gt6", "subject": "通用技术", "q": "【机考】设计一般过程中，“制定设计方案”后通常是？", "opts": ["发现问题", "制作模型或原型", "编写说明书", "报废"], "ans": 1, "exp": "发现明确问题→制定方案→制作模型→测试优化→编写说明书。"}, {"id": "gt7", "subject": "通用技术", "q": "【机考】三视图中，主视图与俯视图应满足？", "opts": ["长对正", "高平齐", "宽相等", "无需对齐"], "ans": 0, "exp": "主俯视图共享物体的“长”，必须长对正。"}, {"id": "gt8", "subject": "通用技术", "q": "【机考】三视图中，物体被遮挡、看不见的轮廓线应画成？", "opts": ["粗实线", "虚线", "波浪线", "点画线"], "ans": 1, "exp": "制图标准规定不可见轮廓线画虚线。"}, {"id": "gt9", "subject": "通用技术", "q": "【机考】下列几何形状中，构成框架结构最稳固的是？", "opts": ["平行四边形", "正方形", "三角形", "长方形"], "ans": 2, "exp": "三角形三边确定后形状不可改变，稳定性最强。"}, {"id": "gt10", "subject": "通用技术", "q": "【机考】普通折叠剪刀两个刀片之间的连接属于？", "opts": ["刚连接", "铰连接", "焊接", "胶粘"], "ans": 1, "exp": "允许绕轴相对转动但不移动的连接称为铰连接。"}, {"id": "gt11", "subject": "通用技术", "q": "【机考】榫卯或焊接连接使构件不能相对运动，这属于？", "opts": ["铰连接", "刚连接", "活动连接", "软连接"], "ans": 1, "exp": "刚连接固定牢固，构件间不能相对转动。"}, {"id": "gt12", "subject": "通用技术", "q": "【机考】使用环保可降解材料制作快递盒，主要体现了设计的？", "opts": ["可持续发展原则", "昂贵原则", "复杂原则", "神秘原则"], "ans": 0, "exp": "兼顾节约资源和减少污染体现可持续发展原则。"}, {"id": "gt13", "subject": "通用技术", "q": "【机考】产品设计中尽量采用通用标准尺寸的螺丝，体现了？", "opts": ["技术规范原则", "美观原则", "随机原则", "隐蔽原则"], "ans": 0, "exp": "符合国家/行业标准便于生产、互换与维修。"}, {"id": "gt14", "subject": "通用技术", "q": "【机考】不倒翁摇晃后能自己恢复直立，最主要原因是？", "opts": ["颜色鲜艳", "重心很低且底面圆滑", "材质特别硬", "体积巨大"], "ans": 1, "exp": "重心越低、越偏下，结构稳定性越强。"}, {"id": "gt15", "subject": "通用技术", "q": "【机考】下列活动中属于“不可颠倒时序”的是？", "opts": ["先穿左鞋还是先穿右鞋", "先刷牙还是先倒好水", "先给手机拔插头再拆机维修", "先写语文还是先写数学"], "ans": 2, "exp": "安全规程要求先断电再维修，时序绝不可颠倒。"}, {"id": "gt16", "subject": "通用技术", "q": "【机考】“一叶知秋”或汽车随四季更换防冻液，体现系统的？", "opts": ["整体性", "环境适应性", "无关性", "封闭性"], "ans": 1, "exp": "系统必须能适应外部环境变化才能正常运转。"}, {"id": "gt17", "subject": "通用技术", "q": "【机考】普通的声控楼道灯亮一定时间自动熄灭，属于？", "opts": ["开环控制", "闭环控制", "人工手动", "无线反馈"], "ans": 0, "exp": "它不检测实际亮度结果是否达标，没有反馈环节。"}, {"id": "gt18", "subject": "通用技术", "q": "【机考】马桶水箱利用浮球控制进水阀在固定水位自动停止，属于？", "opts": ["开环控制", "闭环控制", "定时控制", "随意控制"], "ans": 1, "exp": "浮球实时检测水位并反馈关闭水阀，是典型闭环控制。"}, {"id": "gt19", "subject": "通用技术", "q": "【机考】汽车设计时增大车厢抗撞强度，主要与以下哪项因素无关？", "opts": ["车身材料", "框架形状", "连接方式", "车身涂装颜色"], "ans": 3, "exp": "结构强度取决于形状、材料和连接方式，与颜色无关。"}, {"id": "gt20", "subject": "通用技术", "q": "【机考】给产品编写清楚的操作和维护说明书，通常发生在设计的？", "opts": ["最早阶段", "发现问题之前", "完成测试优化后的收尾阶段", "完全不需要"], "ans": 2, "exp": "制作、测试优化确认合格后再编写使用维护说明书。"}, {"id": "en1", "subject": "英语", "q": "（可选浏览）在2027年安徽合格考中，外语/英语考试特点是？", "opts": ["含听力30分钟", "不含听力，全笔试", "仅考口语", "只写作文"], "ans": 1, "exp": "本次考试外语/英语明确不含听力，香港同学无需额外花时间刷题。"}, {"id": "en2", "subject": "英语", "q": "（可选浏览）The book ______ I borrowed yesterday is interesting.", "opts": ["who", "which", "where", "whose"], "ans": 1, "exp": "先行词是物且在定语从句中作宾语，用 which 或 that。"}, {"id": "en3", "subject": "英语", "q": "（可选浏览）He ______ in Hefei since 2023.", "opts": ["lives", "lived", "has lived", "will live"], "ans": 2, "exp": "since + 过去时间点 用现在完成时 has lived。"}, {"id": "en4", "subject": "英语", "q": "（可选浏览）______ he is young, he knows a lot.", "opts": ["Although", "Because", "So", "But"], "ans": 0, "exp": "Although 引导让步状语从句，不与 but 连用。"}, {"id": "en5", "subject": "英语", "q": "（可选浏览）A new school ______ here last year.", "opts": ["built", "is built", "was built", "has built"], "ans": 2, "exp": "一般过去时的被动语态用 was/were + done。"}, {"id": "en6", "subject": "英语", "q": "（可选浏览）英语书信结尾最通用的礼貌表达是？", "opts": ["Looking forward to your early reply.", "Bye bye.", "See you never.", "Give me points."], "ans": 0, "exp": "考前记住万能开头与结尾，应用文格式就能稳拿分。"}];
+const FLASHCARDS = [{"id": "f1", "subject": "语文", "q": "《师说》定义老师职责的名句？", "a": "师者，所以传道受业解惑也。\n（注意：写原字“受”，勿写成“授”）"}, {"id": "f2", "subject": "语文", "q": "《赤壁赋》感叹人生短暂与长江无穷？", "a": "哀吾生之须臾，羡长江之无穷。"}, {"id": "f3", "subject": "语文", "q": "现代文中间段的结构作用怎么答？", "a": "承上启下（过渡）：总结上文……，引出下文……"}, {"id": "f37", "subject": "语文", "q": "《沁园春·长沙》：鹰击长空，鱼翔浅底，______", "a": "万类霜天竞自由。"}, {"id": "f38", "subject": "语文", "q": "《沁园春·长沙》：恰同学少年，风华正茂；______", "a": "书生意气，挥斥方遒。"}, {"id": "f39", "subject": "语文", "q": "《短歌行》：对酒当歌，人生几何？______", "a": "譬如朝露，去日苦多。\n（易错：譬，别写成避）"}, {"id": "f40", "subject": "语文", "q": "《短歌行》：山不厌高，海不厌深。______", "a": "周公吐哺，天下归心。"}, {"id": "f41", "subject": "语文", "q": "《归园田居（其一）》：羁鸟恋旧林，______", "a": "池鱼思故渊。（易错：羁）"}, {"id": "f42", "subject": "语文", "q": "《归园田居（其一）》：久在樊笼里，______", "a": "复得返自然。（易错：樊）"}, {"id": "f43", "subject": "语文", "q": "《梦游天姥吟留别》：安能摧眉折腰事权贵，______", "a": "使我不得开心颜！（易错：摧，提手旁）"}, {"id": "f44", "subject": "语文", "q": "《登高》：无边落木萧萧下，______", "a": "不尽长江滚滚来。（易错：萧，草字头）"}, {"id": "f45", "subject": "语文", "q": "《登高》：万里悲秋常作客，______", "a": "百年多病独登台。（易错：作客）"}, {"id": "f46", "subject": "语文", "q": "《琵琶行》：千呼万唤始出来，______", "a": "犹抱琵琶半遮面。（易错：遮）"}, {"id": "f47", "subject": "语文", "q": "《琵琶行》：同是天涯沦落人，______", "a": "相逢何必曾相识！"}, {"id": "f48", "subject": "语文", "q": "《念奴娇·赤壁怀古》：大江东去，浪淘尽，______", "a": "千古风流人物。"}, {"id": "f49", "subject": "语文", "q": "《念奴娇·赤壁怀古》：人生如梦，______", "a": "一尊还酹江月。（易错：尊、酹）"}, {"id": "f50", "subject": "语文", "q": "《永遇乐》：想当年，金戈铁马，______", "a": "气吞万里如虎。"}, {"id": "f51", "subject": "语文", "q": "《声声慢》开头七组叠词？", "a": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。（易错：戚戚）"}, {"id": "f52", "subject": "语文", "q": "《劝学》：故木受绳则直，金就砺则利……", "a": "君子博学而日参省乎己，则知明而行无过矣。\n（知通智，写“知”）"}, {"id": "f53", "subject": "语文", "q": "《劝学》：锲而舍之，朽木不折；______", "a": "锲而不舍，金石可镂。"}, {"id": "f54", "subject": "语文", "q": "《赤壁赋》：寄蜉蝣于天地，______", "a": "渺沧海之一粟。（易错：蜉蝣、粟）"}, {"id": "f55", "subject": "语文", "q": "《阿房宫赋》：后人哀之而不鉴之，______", "a": "亦使后人而复哀后人也。"}, {"id": "f56", "subject": "语文", "q": "《六国论》中心论点？", "a": "六国破灭，非兵不利，战不善，弊在赂秦。（易错：弊）"}, {"id": "f57", "subject": "语文", "q": "《谏太宗十思疏》：居安思危，______", "a": "戒奢以俭。（易错：奢、俭）"}, {"id": "f58", "subject": "语文", "q": "《登岳阳楼》：吴楚东南坼，______", "a": "乾坤日夜浮。（易错：坼，提土旁）"}, {"id": "f59", "subject": "语文", "q": "《静女》：静女其姝，______", "a": "俟我于城隅。"}, {"id": "f4", "subject": "数学", "q": "正弦定理 & 余弦定理", "a": "正弦：a/sinA = b/sinB = c/sinC = 2R\n余弦：a² = b² + c² - 2bc·cosA"}, {"id": "f5", "subject": "数学", "q": "向量平行 vs 向量垂直坐标公式", "a": "平行：x₁y₂ - x₂y₁ = 0\n垂直：x₁x₂ + y₁y₂ = 0"}, {"id": "f6", "subject": "数学", "q": "复数 z = a + bi 的虚部与模长？", "a": "虚部是 b（不含 i！）\n模长 |z| = √(a² + b²)，i² = -1"}, {"id": "f7", "subject": "数学", "q": "柱体、锥体与球体体积公式", "a": "柱：V = Sh\n锥：V = ⅓Sh\n球：V = ⁴⁄₃πR³，S = 4πR²"}, {"id": "f60", "subject": "数学", "q": "集合三大运算含义？", "a": "交集 A∩B：公共部分\n并集 A∪B：合并全部\n补集 ∁UA：全集去掉 A"}, {"id": "f61", "subject": "数学", "q": "充分条件与必要条件口诀？", "a": "p⇒q 则 p 是充分，q 是必要\n（小范围推出大范围）"}, {"id": "f62", "subject": "数学", "q": "30° / 45° / 60° 的 sin 值？", "a": "sin30° = 1/2\nsin45° = √2/2\nsin60° = √3/2"}, {"id": "f63", "subject": "数学", "q": "30° / 45° / 60° 的 cos 值？", "a": "cos30° = √3/2\ncos45° = √2/2\ncos60° = 1/2"}, {"id": "f64", "subject": "数学", "q": "三角函数 y = Asin(ωx+φ) 最小正周期？", "a": "T = 2π / |ω|"}, {"id": "f65", "subject": "数学", "q": "对数运算三条最常用性质？", "a": "logₐ(MN) = logₐM + logₐN\nlogₐa = 1\nlogₐ1 = 0"}, {"id": "f66", "subject": "数学", "q": "三角形面积正弦公式？", "a": "S = ½ ab sinC"}, {"id": "f67", "subject": "数学", "q": "古典概型概率公式？", "a": "P(A) = 事件A包含个数 / 总等可能结果个数"}, {"id": "f68", "subject": "数学", "q": "互斥事件与相互独立事件概率？", "a": "互斥：P(A∪B) = P(A) + P(B)\n独立：P(AB) = P(A)·P(B)"}, {"id": "f69", "subject": "数学", "q": "定义域常见 3 条限制？", "a": "分母 ≠ 0；偶次根号内 ≥ 0；对数真数 > 0"}, {"id": "f11", "subject": "物理", "q": "匀变速直线运动 3 个必背公式", "a": "v = v₀ + at\nx = v₀t + ½at²\nv² - v₀² = 2ax"}, {"id": "f12", "subject": "物理", "q": "万有引力“黄金代换式”", "a": "GM = gR²"}, {"id": "f13", "subject": "物理", "q": "加速度为正，速度一定变大吗？", "a": "不一定！看 a 与 v 是否同向：同向加速，反向减速。"}, {"id": "f14", "subject": "物理", "q": "闭合电路欧姆定律 & 电功率", "a": "I = E / (R + r)\nP = UI = I²R = U²/R"}, {"id": "f70", "subject": "物理", "q": "自由落体公式（g≈10 m/s²）", "a": "v = gt；h = ½gt²；v² = 2gh"}, {"id": "f71", "subject": "物理", "q": "牛顿第二定律 & 惯性唯一量度", "a": "F合 = ma\n惯性只与质量有关，与速度无关。"}, {"id": "f72", "subject": "物理", "q": "平抛运动水平与竖直分解？", "a": "水平匀速：x = v₀t\n竖直自由落体：y = ½gt²"}, {"id": "f73", "subject": "物理", "q": "向心力两个公式？", "a": "F = mv²/r = mω²r（指向圆心）"}, {"id": "f74", "subject": "物理", "q": "动能、重力势能与动能定理？", "a": "Ek = ½mv²；Ep = mgh\n动能定理：W合 = ΔEk"}, {"id": "f75", "subject": "物理", "q": "匀强电场场强与电势差关系？", "a": "E = U / d（d 为沿电场方向距离）"}, {"id": "f76", "subject": "物理", "q": "安培力公式（导线垂直磁场）", "a": "F = BIL\n（导线与磁场平行时 F = 0）"}, {"id": "f77", "subject": "物理", "q": "产生感应电流的两大条件？", "a": "1. 闭合回路\n2. 磁通量发生变化"}, {"id": "f78", "subject": "物理", "q": "电磁波能否在真空中传播？", "a": "能！真空中传播速度等于光速 c ≈ 3×10⁸ m/s。"}, {"id": "f79", "subject": "物理", "q": "可再生能源 vs 不可再生能源", "a": "可再生：太阳能、风能、水能\n不可再生：煤、石油、天然气"}, {"id": "f15", "subject": "化学", "q": "物质的量 n 的四大换算", "a": "n = m/M = N/Nₐ = V/Vₘ = c·V\n（标况 Vₘ = 22.4 L/mol）"}, {"id": "f16", "subject": "化学", "q": "氧化还原反应记忆口诀", "a": "升失氧，降得还（化合价升高失电子被氧化）"}, {"id": "f17", "subject": "化学", "q": "Fe³⁺ 的标志性检验方法", "a": "滴加 KSCN 溶液，立即变为血红色。"}, {"id": "f18", "subject": "化学", "q": "4种有机入门物特征反应", "a": "甲烷：取代\n乙烯：加成（双键褪溴水）\n乙醇：羟基(-OH)\n乙酸：羧基(-COOH)酯化"}, {"id": "f80", "subject": "化学", "q": "钠与水反应方程式", "a": "2Na + 2H₂O = 2NaOH + H₂↑"}, {"id": "f81", "subject": "化学", "q": "过氧化钠与水反应方程式", "a": "2Na₂O₂ + 2H₂O = 4NaOH + O₂↑（淡黄色固体供氧）"}, {"id": "f82", "subject": "化学", "q": "氯气与水反应方程式", "a": "Cl₂ + H₂O ⇌ HCl + HClO（HClO 有漂白性）"}, {"id": "f83", "subject": "化学", "q": "SO₂ 与 NH₃ 的标志性检验现象", "a": "SO₂：使品红褪色，加热恢复\nNH₃：使湿润红色石蕊试纸变蓝"}, {"id": "f84", "subject": "化学", "q": "原电池能量转化与正负极规律", "a": "化学能 → 电能\n较活泼金属作负极，失电子发生氧化反应。"}, {"id": "f85", "subject": "化学", "q": "常见放热反应举例（3类）", "a": "1. 所有燃烧反应\n2. 酸碱中和反应\n3. 活泼金属与酸反应"}, {"id": "f86", "subject": "化学", "q": "加快化学反应速率的 4 大因素", "a": "升温、增大浓度、增大压强（气体）、加入合适催化剂。"}, {"id": "f87", "subject": "化学", "q": "化学平衡状态的标志？", "a": "动态平衡：v(正) = v(逆) ≠ 0，各物质含量不再变化。"}, {"id": "f88", "subject": "化学", "q": "同周期从左到右元素周期律？", "a": "原子半径减小，金属性减弱，非金属性增强。"}, {"id": "f89", "subject": "化学", "q": "同主族从上到下元素周期律？", "a": "原子半径增大，金属性增强，非金属性减弱。"}, {"id": "f19", "subject": "思想政治", "q": "白话：“两个毫不动摇”", "a": "既支持国企（公有制），也支持民企/私企（非公有制）。"}, {"id": "f20", "subject": "思想政治", "q": "根本政治制度 vs 基本政治制度", "a": "根本：人民代表大会制度\n基本：政党制度、民族区域自治、基层群众自治。"}, {"id": "f21", "subject": "思想政治", "q": "新发展理念五大关键词", "a": "创新、协调、绿色、开放、共享"}, {"id": "f22", "subject": "思想政治", "q": "全面依法治国四大主体", "a": "科学立法（人大）、严格执法（政府）、公正司法（法检）、全民守法（公民）"}, {"id": "f90", "subject": "思想政治", "q": "中国特色社会主义最本质特征？", "a": "中国共产党领导。"}, {"id": "f91", "subject": "思想政治", "q": "有效市场 + 有为政府（白话）", "a": "市场决定资源配置效率，政府宏观调控保公平防垄断。"}, {"id": "f92", "subject": "思想政治", "q": "我国的分配制度？", "a": "按劳分配为主体、多种分配方式并存。"}, {"id": "f93", "subject": "思想政治", "q": "唯物辩证法总特征 & 矛盾方法论", "a": "总特征：联系与发展\n矛盾特殊性要求：具体问题具体分析。"}, {"id": "f94", "subject": "思想政治", "q": "社会主义核心价值观个人层面", "a": "爱国、敬业、诚信、友善。"}, {"id": "f95", "subject": "思想政治", "q": "对待中华优秀传统文化踩分句", "a": "创造性转化、创新性发展；坚定文化自信。"}, {"id": "f23", "subject": "历史", "q": "隋唐、元、明、清标志性制度", "a": "隋唐：三省六部/科举 | 元：行省\n明：废丞相设内阁 | 清：军机处"}, {"id": "f24", "subject": "历史", "q": "1911 / 1919 / 1949 / 1978 事件", "a": "1911 辛亥革命 | 1919 五四运动\n1949 新中国成立 | 1978 改革开放"}, {"id": "f25", "subject": "历史", "q": "两次工业革命的标志与时代", "a": "一工：蒸汽机（蒸汽时代）\n二工：电与内燃机（电气时代）"}, {"id": "f96", "subject": "历史", "q": "1840 与 1895 战争及影响", "a": "1840 鸦片战争：开始沦为半殖民地半封建\n1895 甲午战争：半殖民地化大大加深"}, {"id": "f97", "subject": "历史", "q": "文艺复兴 vs 启蒙运动核心", "a": "文艺复兴：人文主义\n启蒙运动：理性主义（自由平等三权分立）"}, {"id": "f98", "subject": "历史", "q": "英国《权利法案》与美国1787年宪法", "a": "英国：君主立宪制\n美国：三权分立、联邦共和制"}, {"id": "f99", "subject": "历史", "q": "亚非拉民族独立代表事件", "a": "1947年印度独立；1960年“非洲年”；世界殖民体系逐步崩溃。"}, {"id": "f100", "subject": "历史", "q": "1991年苏联解体后的世界格局", "a": "两极格局瓦解，多极化趋势加强，和平与发展是时代主题。"}, {"id": "f26", "subject": "地理", "q": "热力环流冷热气流规律", "a": "热上升→近地面低压（阴雨）\n冷下沉→近地面高压（晴朗）"}, {"id": "f27", "subject": "地理", "q": "农业/工业区位大题两个大抽屉", "a": "自然：气候/地形/水源/土壤\n社会：市场/交通/劳动力/科技/政策"}, {"id": "f28", "subject": "地理", "q": "自转 vs 公转最核心影响", "a": "自转：昼夜交替、时差\n公转：四季更替、昼夜长短变化"}, {"id": "f101", "subject": "地理", "q": "大气垂直分层中天气与臭氧所在层", "a": "对流层：天气现象多变\n平流层：臭氧层吸收紫外线、利于飞行"}, {"id": "f102", "subject": "地理", "q": "暖流 vs 寒流对沿岸气候影响", "a": "暖流：增温增湿\n寒流：降温减湿"}, {"id": "f103", "subject": "地理", "q": "土壤肥力高低核心指标？", "a": "有机质（腐殖质）含量。"}, {"id": "f104", "subject": "地理", "q": "我国东部季风区最常见气象灾害", "a": "旱涝灾害（受夏季风不稳定影响）。"}, {"id": "f105", "subject": "地理", "q": "推动人口迁移的最主要因素？", "a": "经济因素（就业机会与收入差异）。"}, {"id": "f29", "subject": "生物学", "q": "原核与真核细胞最本质区别", "a": "有无以核膜为界限的细胞核（原核只有核糖体）。"}, {"id": "f30", "subject": "生物学", "q": "分离定律与自由组合定律自交比", "a": "Aa自交：3:1（基因型1:2:1）\nAaBb自交：9:3:3:1"}, {"id": "f31", "subject": "生物学", "q": "转录 vs 翻译发生场所与方向", "a": "转录：细胞核，DNA→mRNA\n翻译：核糖体，mRNA→蛋白质"}, {"id": "f106", "subject": "生物学", "q": "被动运输 vs 主动运输区别", "a": "被动：顺浓度，不耗能\n主动：逆浓度，需载体并耗 ATP"}, {"id": "f107", "subject": "生物学", "q": "酶的三大特性与本质", "a": "本质多为蛋白质\n特性：高效性、专一性、作用条件较温和"}, {"id": "f108", "subject": "生物学", "q": "伴X隐性遗传特点（如红绿色盲）", "a": "男性患者多于女性，常有交叉遗传。"}, {"id": "f32", "subject": "信息技术", "q": "Python 的 // 和 % 分别是？", "a": "// 是整除（7//2=3）\n% 是取余（7%2=1）"}, {"id": "f33", "subject": "信息技术", "q": "range(1, 5) 生成哪些数？", "a": "1, 2, 3, 4（左闭右开，不含 5）"}, {"id": "f34", "subject": "信息技术", "q": "常用流程图图形含义", "a": "圆角矩形：起止 | 平行四边形：输入/输出\n矩形：处理 | 菱形：判断条件"}, {"id": "f35", "subject": "通用技术", "q": "三视图三大对齐口诀", "a": "主俯：长对正\n主左：高平齐\n俯左：宽相等"}, {"id": "f36", "subject": "通用技术", "q": "开环控制 vs 闭环控制", "a": "开环：无反馈（声控灯/定时）\n闭环：有检测与反馈调节（恒温空调）"}, {"id": "f109", "subject": "信息技术", "q": "二进制 1011 转为十进制？", "a": "8 + 0 + 2 + 1 = 11"}, {"id": "f110", "subject": "通用技术", "q": "提高结构稳定性的 3 大方法", "a": "降低重心、增大支撑面、采用三角形稳定结构。"}, {"id": "f111", "subject": "英语", "q": "（无需重点复习）安徽英语考情", "a": "本次明确不含听力！考前只需看一眼书信格式。"}];
+const HK_TERMS = [{"cat": "易混繁简", "hk": "頭髮 / 出發", "mainland": "头发 / 出发", "tip": "简体合并为“发”，默写切勿写成“發”。"}, {"cat": "易混繁简", "hk": "後面 / 皇后", "mainland": "后面 / 皇后", "tip": "前后位置的“後”一律简化为“后”。"}, {"cat": "易混繁简", "hk": "裡面 / 千里", "mainland": "里面 / 千里", "tip": "里面的“裡/裏”一律简化为“里”。"}, {"cat": "易混繁简", "hk": "乾燥 / 幹部 / 樹幹", "mainland": "干燥 / 干部 / 树干", "tip": "简体统一写作“干”。"}, {"cat": "易混繁简", "hk": "一隻 / 只有", "mainland": "一只 / 只有", "tip": "量词“隻”简化为“只”。"}, {"cat": "易混繁简", "hk": "複雜 / 複習", "mainland": "复杂 / 复习", "tip": "简体统一为“复”。"}, {"cat": "易混繁简", "hk": "雲彩 / 歷代", "mainland": "云彩 / 历代", "tip": "注意“历”内部是“力”。"}, {"cat": "易混繁简", "hk": "知（通智）/ 受（通授）", "mainland": "默写保留通假原字", "tip": "《劝学》写“知明”，《师说》写“传道受业”。"}, {"cat": "理科术语", "hk": "機率 (Probability)", "mainland": "概率", "tip": "数学统一称“概率”，古典概型必考。"}, {"cat": "理科术语", "hk": "向量 / 矢量", "mainland": "数学叫向量，物理叫矢量", "tip": "本质相同，都是既有大小又有方向的量。"}, {"cat": "理科术语", "hk": "莫耳數 (Mole)", "mainland": "物质的量（mol）", "tip": "化学核心换算公式 n=m/M。"}, {"cat": "理科术语", "hk": "粒線體 / 葉綠體", "mainland": "线粒体 / 叶绿体", "tip": "生物名称差异，功能完全一致。"}, {"cat": "理科术语", "hk": "原電池 / 電池", "mainland": "原电池", "tip": "化学能直接转化为电能的装置。"}, {"cat": "文科政治", "hk": "中國特色社會主義", "mainland": "中特（必修1）", "tip": "结合中国国情发展经济政治社会的一套道路制度。"}, {"cat": "文科政治", "hk": "宏觀調控", "mainland": "宏观调控 / 有为政府", "tip": "政府用财政、利率等手段稳物价、防垄断。"}, {"cat": "文科政治", "hk": "基層群眾自治", "mainland": "基层群众自治制度", "tip": "社区居委会、农村村委会的自我管理服务制度。"}, {"cat": "文科政治", "hk": "新民主主義革命", "mainland": "新民主主义革命", "tip": "内地历史分期：1919年五四运动至1949年新中国成立。"}, {"cat": "信息技术", "hk": "資訊科技 (ICT)", "mainland": "信息技术", "tip": "与“通用技术”合卷上机考试。"}, {"cat": "信息技术", "hk": "變數 / 陣列", "mainland": "变量 / 列表（list）", "tip": "Python 常用词，注意列表下标从 0 开始。"}, {"cat": "信息技术", "hk": "二進制 / 迴圈", "mainland": "二进制 / 循环", "tip": "顺序、分支、循环合称程序三大基本结构。"}];
+
+const STORE_KEY = 'anhui_2027_hegekao_hk_v2';
+const defaultState = {
+  targetDate: '2027-01-04',
+  checkedTasks: {},
+  masteredCards: {},
+  quizAnswered: {},
+  wrongBook: {},
+  dictDone: {},
+  mathQwDone: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return {
+      targetDate: p.targetDate || '2027-01-04',
+      checkedTasks: p.checkedTasks || {},
+      masteredCards: p.masteredCards || {},
+      quizAnswered: p.quizAnswered || {},
+      wrongBook: p.wrongBook || {},
+      dictDone: p.dictDone || {},
+      mathQwDone: p.mathQwDone || {}
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+let state = loadState();
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+let modalCb = null;
+function openConfirmModal(title, desc, cb) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDesc').textContent = desc;
+  modalCb = cb;
+  document.getElementById('confirmModal').classList.add('open');
+}
+document.getElementById('modalCancelBtn').addEventListener('click', () => { document.getElementById('confirmModal').classList.remove('open'); modalCb = null; });
+document.getElementById('modalOkBtn').addEventListener('click', () => { document.getElementById('confirmModal').classList.remove('open'); if (modalCb) modalCb(); modalCb = null; });
+
+function switchView(viewId) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+// COUNTDOWN (Default 2027-01-04 复习完成截止)
+const targetInput = document.getElementById('targetDateInput');
+targetInput.value = state.targetDate;
+function updateCountdownLabel() {
+  const modeEl = document.getElementById('cdModeLabel');
+  const subEl = document.getElementById('cdTargetSub');
+  if (state.targetDate === '2027-01-04') {
+    modeEl.textContent = '复习完成截止倒计时';
+    subEl.textContent = '复习完成截止：2027-01-04 23:59';
+  } else if (state.targetDate === '2027-01-08') {
+    modeEl.textContent = '正式首考日倒计时';
+    subEl.textContent = '正式首考：2027-01-08 08:30';
+  } else {
+    modeEl.textContent = '自定义目标倒计时';
+    subEl.textContent = `自定义目标：${state.targetDate}`;
+  }
+}
+function tickCountdown() {
+  const timePart = state.targetDate === '2027-01-04' ? '23:59:59' : '08:30:00';
+  const targetMs = new Date(`${state.targetDate}T${timePart}`).getTime();
+  let diff = Math.max(0, targetMs - Date.now());
+  const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+  const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+  const m = Math.floor(diff / 60000); diff -= m * 60000;
+  const s = Math.floor(diff / 1000);
+  document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+  document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+  document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+  document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+}
+targetInput.addEventListener('change', () => {
+  if (!targetInput.value) return;
+  state.targetDate = targetInput.value; saveState(); updateCountdownLabel(); tickCountdown(); showToast('已更新倒计时目标');
+});
+document.getElementById('presetDeadline').addEventListener('click', () => {
+  state.targetDate = '2027-01-04'; targetInput.value = state.targetDate; saveState(); updateCountdownLabel(); tickCountdown(); showToast('已切回复习完成截止日（1月4日）');
+});
+document.getElementById('presetOfficial').addEventListener('click', () => {
+  state.targetDate = '2027-01-08'; targetInput.value = state.targetDate; saveState(); updateCountdownLabel(); tickCountdown(); showToast('已切换至正式首考日（1月8日）');
+});
+updateCountdownLabel(); tickCountdown(); setInterval(tickCountdown, 1000);
+
+// STATS
+function updateStats() {
+  const totalTasks = PLAN_DAYS.reduce((s, d) => s + d.tasks.length, 0);
+  const doneTasks = PLAN_DAYS.reduce((s, d) => s + d.tasks.filter(t => state.checkedTasks[t.id]).length, 0);
+  document.getElementById('kpiTasks').textContent = `${doneTasks}/${totalTasks}`;
+  const doneCards = FLASHCARDS.filter(c => state.masteredCards[c.id]).length;
+  document.getElementById('kpiCards').textContent = `${doneCards}/${FLASHCARDS.length}`;
+  const ans = Object.values(state.quizAnswered);
+  const right = ans.filter(a => a.correct).length;
+  if (ans.length > 0) {
+    document.getElementById('kpiQuizAcc').textContent = Math.round((right / ans.length) * 100) + '%';
+    document.getElementById('kpiQuizSub').textContent = `已答 ${ans.length}/${QUIZ_QUESTIONS.length} 题（对 ${right}）`;
+  } else {
+    document.getElementById('kpiQuizAcc').textContent = '--';
+    document.getElementById('kpiQuizSub').textContent = '尚未开始刷题';
+  }
+  const wrongCount = Object.keys(state.wrongBook).length;
+  document.getElementById('kpiWrong').textContent = String(wrongCount);
+  document.getElementById('wrongCountInline').textContent = String(wrongCount);
+  const b = document.getElementById('wrongBadge');
+  b.textContent = wrongCount;
+  b.style.display = wrongCount > 0 ? 'inline-block' : 'none';
+  const pct = Math.round((totalTasks ? (doneTasks/totalTasks)*50 : 0) + (FLASHCARDS.length ? (doneCards/FLASHCARDS.length)*25 : 0) + (QUIZ_QUESTIONS.length ? (Math.min(ans.length, QUIZ_QUESTIONS.length)/QUIZ_QUESTIONS.length)*25 : 0));
+  document.getElementById('overallProgressFill').style.width = pct + '%';
+  document.getElementById('overallProgressPct').textContent = pct + '%';
+  document.getElementById('miniBarFill').style.width = pct + '%';
+  document.getElementById('miniPct').textContent = pct + '%';
+}
+
+document.getElementById('resetAllBtn').addEventListener('click', () => {
+  openConfirmModal('重置全部学习进度', '这会清空所有勾选任务、古诗默写标记、数学清单、闪卡掌握、刷题记录与错题本，确定吗？', () => {
+    state.checkedTasks = {}; state.masteredCards = {}; state.quizAnswered = {}; state.wrongBook = {}; state.dictDone = {}; state.mathQwDone = {};
+    saveState(); renderPlan(); renderSubjectContent(); renderQuiz(); renderFlashcard(); updateStats(); showToast('已重置全部进度');
+  });
+});
+
+// OVERVIEW PAPER TABLE
+function renderOverviewPaperTable() {
+  const tbody = document.getElementById('overviewPaperTableBody');
+  tbody.innerHTML = SUBJECTS.map(s => {
+    const pg = PAPER_GUIDES[s.id];
+    const tag = s.id === 'english' ? `<span class="pill-tag pill-red" style="margin-top:2px;">不含听力 · 无需重点复习</span>` : ((s.id === 'it' || s.id === 'gt') ? `<span class="pill-tag pill-slate" style="margin-top:2px;">合卷机考</span>` : '');
+    return `<tr>
+      <td style="white-space:nowrap;"><button class="btn btn-sm" data-jump-subj="${s.id}"><span style="width:7px;height:7px;border-radius:50%;background:${s.color};display:inline-block;"></span>${s.name}</button></td>
+      <td style="white-space:nowrap;font-size:12px;"><div><strong>${pg.mode}</strong></div>${tag}</td>
+      <td>${pg.qtypes.replace('常见卷型参考：','')}</td>
+      <td>${pg.focus}</td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('[data-jump-subj]').forEach(btn => btn.addEventListener('click', () => {
+    activeSubjectId = btn.dataset.jumpSubj; renderSubjectTabs(); renderSubjectContent(); switchView('subjects');
+  }));
+}
+
+// PLAN
+let currentPlanFilter = 'all';
+document.getElementById('planFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-pill');
+  if (!btn) return;
+  currentPlanFilter = btn.dataset.filter;
+  document.querySelectorAll('#planFilters .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+  renderPlan();
+});
+
+function renderPlan() {
+  const grid = document.getElementById('planGrid');
+  const html = PLAN_DAYS.map(d => {
+    const doneCount = d.tasks.filter(t => state.checkedTasks[t.id]).length;
+    const allDone = doneCount === d.tasks.length;
+    if (currentPlanFilter === 'foundation' && d.phase !== 'foundation') return '';
+    if (currentPlanFilter === 'sprint' && d.phase !== 'sprint') return '';
+    if (currentPlanFilter === 'pending' && allDone) return '';
+    if (currentPlanFilter === 'done' && !allDone) return '';
+    const tasksHtml = d.tasks.map(t => {
+      const ck = !!state.checkedTasks[t.id];
+      return `<label class="task-item ${ck ? 'checked' : ''}"><input type="checkbox" data-task-id="${t.id}" ${ck ? 'checked' : ''} /><span>${t.text}</span></label>`;
+    }).join('');
+    return `<article class="day-card phase-${d.phase} ${allDone ? 'done-day' : ''}">
+      <div class="day-header">
+        <div>
+          <span class="day-num">${d.phaseLabel} · ${d.day}</span>
+          <h3 class="day-title">${d.title}</h3>
+          <div class="day-focus">${d.focus}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <span class="pill-tag ${allDone ? 'pill-green' : d.tagClass}">${allDone ? '已完成' : d.tag}</span>
+          <div style="font-size:11.5px;color:var(--text-subtle);margin-top:3px;font-weight:700;">${doneCount}/${d.tasks.length}</div>
+        </div>
+      </div>
+      <div class="task-list">${tasksHtml}</div>
+    </article>`;
+  }).join('');
+  grid.innerHTML = html || `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-subtle);padding:28px;">当前筛选下暂无任务。</div>`;
+  grid.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', () => {
+    state.checkedTasks[cb.dataset.taskId] = cb.checked; saveState(); renderPlan(); updateStats();
+  }));
+}
+
+// SUBJECTS + 20-POEM DICTATION + MATH QUICK-WIN CHECKLIST
+let activeSubjectId = 'chinese';
+let dictAllHidden = false;
+let dictRevealed = {};
+
+function buildDictationCardHtml() {
+  const doneCount = MANDATORY_20_QUOTES.filter(p => state.dictDone[p.id]).length;
+  const rowsHtml = MANDATORY_20_QUOTES.map((p, idx) => {
+    const isDone = !!state.dictDone[p.id];
+    const isRev = dictAllHidden ? !!dictRevealed[p.id] : (dictRevealed[p.id] !== false);
+    return `<div class="dict-row ${isDone ? 'done' : ''}">
+      <div class="dict-num">${idx + 1}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span>${p.src}</span>
+          ${p.tip && isRev ? `<span class="pill-tag pill-amber">${p.tip}</span>` : ''}
+        </div>
+        <div class="dict-quote ${isRev ? '' : 'masked'}" data-toggle-pid="${p.id}">
+          ${isRev ? p.lines.join('<br>') : '已隐藏 —— 请在纸上用规范简体字默写，写完点击此处核对答案 👁'}
+        </div>
+      </div>
+      <label class="dict-check-label"><input type="checkbox" data-dict-check="${p.id}" ${isDone ? 'checked' : ''} /><span>已会背</span></label>
+    </div>`;
+  }).join('');
+  return `<div class="dictation-card">
+    <div class="callout-strategy">核心保分策略：默写是固定分，作文一定要写完，现代文阅读分点作答。</div>
+    <div class="filter-bar" style="margin-bottom:8px;">
+      <div>
+        <h3 style="margin:0;font-size:15.5px;">统编版必修上/下 · 20篇必背古诗文默写清单</h3>
+        <div style="font-size:12px;color:var(--text-muted);">已会背 ${doneCount}/20 · 点击单句可隐藏/显示答案</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="dictHideAllBtn">🙈 全部隐藏默写</button>
+        <button class="btn btn-sm" id="dictShowAllBtn">👁 全部显示答案</button>
+      </div>
+    </div>
+    ${rowsHtml}
+  </div>`;
+}
+
+function buildMathChecklistHtml() {
+  const done = MATH_QUICK_WIN_CHECKLIST.filter(x => state.mathQwDone[x.id]).length;
+  const items = MATH_QUICK_WIN_CHECKLIST.map(x => {
+    const ck = !!state.mathQwDone[x.id];
+    return `<label class="task-item ${ck ? 'checked' : ''}" style="background:#fff;border:1px solid var(--border);"><input type="checkbox" data-mq-id="${x.id}" ${ck ? 'checked' : ''} /><span>${x.text}</span></label>`;
+  }).join('');
+  return `<div class="math-qw-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h3 style="margin:0;font-size:15.5px;">🎯 零基础先拿这几类分（数学保分清单）</h3>
+      <span class="pill-tag pill-blue">已过关 ${done}/7</span>
+    </div>
+    <div class="mq-grid">${items}</div>
+  </div>`;
+}
+
+function renderSubjectTabs() {
+  const wrap = document.getElementById('subjectTabs');
+  wrap.innerHTML = SUBJECTS.map(s => `<button class="subj-btn ${s.id === activeSubjectId ? 'active' : ''}" data-sid="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.id === activeSubjectId ? '#fff' : s.color};"></span>${s.name}</button>`).join('');
+  wrap.querySelectorAll('.subj-btn').forEach(b => b.addEventListener('click', () => {
+    activeSubjectId = b.dataset.sid; renderSubjectTabs(); renderSubjectContent();
+  }));
+}
+
+function renderSubjectContent() {
+  const s = SUBJECTS.find(x => x.id === activeSubjectId) || SUBJECTS[0];
+  const pg = PAPER_GUIDES[s.id];
+  const secHtml = s.sections.map(sec => {
+    let body = '';
+    if (sec.formula) body += `<div class="formula-box">${sec.formula.replace(/\n/g, '<br>')}</div>`;
+    if (sec.bullets) body += `<ul class="note-list">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
+    if (sec.table) body += `<div class="table-wrap"><table class="clean-table"><thead><tr>${sec.table.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="note-card ${sec.fullSpan ? 'full-span' : ''}"><h3>${sec.title}</h3>${body}</div>`;
+  }).join('');
+  const extraCard = s.id === 'chinese' ? buildDictationCardHtml() : (s.id === 'math' ? buildMathChecklistHtml() : '');
+  document.getElementById('subjectContent').innerHTML = `
+    <div class="subj-header-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:19px;">${s.name}</h2>
+          <span class="pill-tag pill-blue">${s.badge}</span>
+          <span class="pill-tag pill-slate">${s.examTime}</span>
+        </div>
+        <div class="callout-hk"><strong>零基础拿分提醒：</strong>${s.tip}</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="jumpQuizBtn">刷本科自测</button>
+        <button class="btn btn-sm" id="jumpFcBtn">背本科闪卡</button>
+      </div>
+    </div>
+    <div class="paper-guide-card">
+      <div class="pg-col"><div class="pg-label">📋 本卷题型（常见卷型参考）</div><div class="pg-text">${pg.qtypes}</div></div>
+      <div class="pg-col"><div class="pg-label">🎯 主要考什么（100%必修）</div><div class="pg-text">${pg.focus}</div></div>
+      <div class="pg-col"><div class="pg-label">✅ 香港同学怎么稳过</div><div class="pg-text">${pg.passTip}</div></div>
+    </div>
+    ${extraCard}
+    <div class="subj-sections">${secHtml}</div>
+  `;
+  if (s.id === 'chinese') {
+    document.getElementById('dictHideAllBtn').addEventListener('click', () => { dictAllHidden = true; dictRevealed = {}; renderSubjectContent(); showToast('已全部隐藏，点击单句核对答案'); });
+    document.getElementById('dictShowAllBtn').addEventListener('click', () => { dictAllHidden = false; dictRevealed = {}; renderSubjectContent(); showToast('已显示全部 20 篇名句'); });
+    document.querySelectorAll('[data-toggle-pid]').forEach(el => el.addEventListener('click', () => {
+      const pid = el.dataset.togglePid;
+      const cur = dictAllHidden ? !!dictRevealed[pid] : (dictRevealed[pid] !== false);
+      dictRevealed[pid] = !cur; renderSubjectContent();
+    }));
+    document.querySelectorAll('[data-dict-check]').forEach(cb => cb.addEventListener('change', () => {
+      state.dictDone[cb.dataset.dictCheck] = cb.checked; saveState(); renderSubjectContent();
+    }));
+  }
+  if (s.id === 'math') {
+    document.querySelectorAll('[data-mq-id]').forEach(cb => cb.addEventListener('change', () => {
+      state.mathQwDone[cb.dataset.mqId] = cb.checked; saveState(); renderSubjectContent();
+    }));
+  }
+  document.getElementById('jumpQuizBtn').addEventListener('click', () => {
+    quizSubject = s.name; quizSelect.value = s.name; quizMode = 'order'; quizIndex = 0;
+    document.querySelectorAll('#quizModePills .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.qmode === 'order'));
+    buildQuizList(); renderQuiz(); switchView('quiz');
+  });
+  document.getElementById('jumpFcBtn').addEventListener('click', () => {
+    fcSubject = s.name; fcSelect.value = s.name; fcIndex = 0; fcFlipped = false;
+    buildFcList(); renderFlashcard(); switchView('flashcards');
+  });
+}
+
+// QUIZ ENGINE
+const ALL_SUBJECT_NAMES = ['全部科目', ...SUBJECTS.map(s => s.name)];
+const quizSelect = document.getElementById('quizSubjectSelect');
+quizSelect.innerHTML = ALL_SUBJECT_NAMES.map(n => `<option value="${n}">${n}</option>`).join('');
+let quizMode = 'order', quizSubject = '全部科目', quizList = [], quizIndex = 0;
+
+function buildQuizList() {
+  let base = QUIZ_QUESTIONS;
+  if (quizMode === 'wrong') base = base.filter(q => state.wrongBook[q.id]);
+  if (quizSubject !== '全部科目') base = base.filter(q => q.subject === quizSubject);
+  if (quizMode === 'random') base = [...base].sort(() => Math.random() - 0.5);
+  quizList = base;
+  if (quizIndex >= quizList.length) quizIndex = 0;
+}
+document.getElementById('quizModePills').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-pill'); if (!btn) return;
+  quizMode = btn.dataset.qmode;
+  document.querySelectorAll('#quizModePills .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+  quizIndex = 0; buildQuizList(); renderQuiz();
+});
+quizSelect.addEventListener('change', () => { quizSubject = quizSelect.value; quizIndex = 0; buildQuizList(); renderQuiz(); });
+document.getElementById('quizRestartBtn').addEventListener('click', () => { quizIndex = 0; buildQuizList(); renderQuiz(); showToast('已重新加载题组'); });
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!quizList.length) {
+    container.innerHTML = `<div class="quiz-card" style="text-align:center;padding:36px 18px;"><h3 style="margin:0 0 8px;">${quizMode === 'wrong' ? '错题本已清空！' : '当前筛选无题目'}</h3><button class="btn btn-primary" id="backToAllQuiz">返回全部顺序刷题</button></div>`;
+    document.getElementById('backToAllQuiz').addEventListener('click', () => {
+      quizMode = 'order'; quizSubject = '全部科目'; quizSelect.value = '全部科目';
+      document.querySelectorAll('#quizModePills .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.qmode === 'order'));
+      buildQuizList(); renderQuiz();
+    });
+    return;
+  }
+  const q = quizList[quizIndex];
+  const prev = state.quizAnswered[q.id];
+  const isBm = !!state.wrongBook[q.id];
+  const letters = ['A', 'B', 'C', 'D'];
+  const optsHtml = q.opts.map((opt, idx) => {
+    let cls = '';
+    if (prev) { if (idx === q.ans) cls = 'correct'; else if (idx === prev.selected && !prev.correct) cls = 'wrong'; }
+    return `<button class="quiz-opt ${cls}" data-opt-idx="${idx}" ${prev ? 'disabled' : ''}><span class="quiz-opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+  }).join('');
+  const explainHtml = prev ? `<div class="quiz-explain ${prev.correct ? 'good' : 'bad'}"><strong>${prev.correct ? '✓ 回答正确！' : '✗ 正确答案是 ' + letters[q.ans]}</strong><div style="margin-top:3px;">${q.exp}</div></div>` : '';
+  container.innerHTML = `<div class="quiz-card">
+    <div class="quiz-meta">
+      <div style="display:flex;gap:6px;align-items:center;"><span class="pill-tag pill-blue">${q.subject}</span><span>第 ${quizIndex + 1} / ${quizList.length} 题</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm ${isBm ? 'btn-danger-outline' : ''}" id="toggleWrongBtn">${isBm ? '★ 移出错题本' : '☆ 收藏错题'}</button>
+        ${prev ? `<button class="btn btn-sm" id="redoOneBtn">重做</button>` : ''}
+      </div>
+    </div>
+    <h3 class="quiz-q">${q.q}</h3>
+    <div class="quiz-options">${optsHtml}</div>
+    ${explainHtml}
+    <div class="quiz-actions">
+      <button class="btn" id="quizPrevBtn" ${quizIndex === 0 ? 'disabled style="opacity:0.45"' : ''}>上一题</button>
+      <button class="btn btn-primary" id="quizNextBtn">${quizIndex < quizList.length - 1 ? '下一题' : '回到第1题'}</button>
+    </div>
+  </div>`;
+  container.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.optIdx); const ok = idx === q.ans;
+    state.quizAnswered[q.id] = { selected: idx, correct: ok };
+    if (!ok) { state.wrongBook[q.id] = true; showToast('已自动加入错题本'); }
+    saveState(); updateStats(); renderQuiz();
+  }));
+  document.getElementById('toggleWrongBtn').addEventListener('click', () => {
+    if (state.wrongBook[q.id]) { delete state.wrongBook[q.id]; showToast('已移出错题本'); }
+    else { state.wrongBook[q.id] = true; showToast('已收藏到错题本'); }
+    saveState(); updateStats(); if (quizMode === 'wrong') buildQuizList(); renderQuiz();
+  });
+  const rb = document.getElementById('redoOneBtn');
+  if (rb) rb.addEventListener('click', () => { delete state.quizAnswered[q.id]; saveState(); updateStats(); renderQuiz(); });
+  document.getElementById('quizPrevBtn').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; renderQuiz(); } });
+  document.getElementById('quizNextBtn').addEventListener('click', () => { quizIndex = quizIndex < quizList.length - 1 ? quizIndex + 1 : 0; renderQuiz(); });
+}
+
+// FLASHCARDS
+const fcSelect = document.getElementById('fcSubjectSelect');
+fcSelect.innerHTML = ALL_SUBJECT_NAMES.map(n => `<option value="${n}">${n}</option>`).join('');
+let fcSubject = '全部科目', fcHideMastered = false, fcList = [], fcIndex = 0, fcFlipped = false;
+
+function buildFcList() {
+  let base = FLASHCARDS;
+  if (fcSubject !== '全部科目') base = base.filter(c => c.subject === fcSubject);
+  if (fcHideMastered) base = base.filter(c => !state.masteredCards[c.id]);
+  fcList = base;
+  if (fcIndex >= fcList.length) fcIndex = 0;
+}
+fcSelect.addEventListener('change', () => { fcSubject = fcSelect.value; fcIndex = 0; fcFlipped = false; buildFcList(); renderFlashcard(); });
+document.getElementById('fcHideMasteredBtn').addEventListener('click', (e) => {
+  fcHideMastered = !fcHideMastered; e.target.classList.toggle('btn-primary', fcHideMastered);
+  e.target.textContent = fcHideMastered ? '显示全部卡片' : '仅看未掌握';
+  fcIndex = 0; fcFlipped = false; buildFcList(); renderFlashcard();
+});
+document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+  fcList = [...fcList].sort(() => Math.random() - 0.5); fcIndex = 0; fcFlipped = false; renderFlashcard(); showToast('已随机洗牌');
+});
+function renderFlashcard() {
+  const stats = document.getElementById('fcStatsLine');
+  const area = document.getElementById('fcArea');
+  if (!fcList.length) {
+    stats.textContent = ''; area.innerHTML = `<div class="card" style="text-align:center;padding:38px 18px;"><h3>当前筛选卡片已全部掌握！</h3></div>`; return;
+  }
+  const c = fcList[fcIndex];
+  const m = !!state.masteredCards[c.id];
+  const totalM = FLASHCARDS.filter(x => state.masteredCards[x.id]).length;
+  stats.textContent = `第 ${fcIndex + 1} / ${fcList.length} 张 · 已掌握 ${totalM}/${FLASHCARDS.length} 张（点击翻转，键盘支持空格/方向键）`;
+  area.innerHTML = `<div class="fc-scene"><div class="fc-card ${fcFlipped ? 'flipped' : ''}" id="fcCardEl">
+    <div class="fc-face">
+      <div style="display:flex;justify-content:space-between;"><span class="pill-tag pill-blue">${c.subject}</span><span class="pill-tag ${m ? 'pill-green' : 'pill-slate'}">${m ? '已掌握' : '待记忆'}</span></div>
+      <div class="fc-content"><div class="fc-front-text">${c.q}</div></div>
+      <div class="fc-hint">点击卡片翻转查看答案 ↻</div>
+    </div>
+    <div class="fc-face fc-back">
+      <div style="display:flex;justify-content:space-between;"><span class="pill-tag pill-blue">${c.subject} · 答案</span><span class="pill-tag ${m ? 'pill-green' : 'pill-slate'}">${m ? '已掌握' : '待记忆'}</span></div>
+      <div class="fc-content"><div class="fc-back-text">${c.a}</div></div>
+      <div class="fc-hint">点击翻回正面 ↺</div>
+    </div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="fcPrevBtn">← 上一张</button>
+    <button class="btn btn-primary" id="fcFlipBtn">翻转卡片</button>
+    <button class="btn ${m ? '' : 'btn-success'}" id="fcMasterBtn">${m ? '取消已掌握' : '✓ 标记已掌握'}</button>
+    <button class="btn" id="fcNextBtn">下一张 →</button>
+  </div>`;
+  const flipFn = () => { fcFlipped = !fcFlipped; document.getElementById('fcCardEl').classList.toggle('flipped', fcFlipped); };
+  document.getElementById('fcCardEl').addEventListener('click', flipFn);
+  document.getElementById('fcFlipBtn').addEventListener('click', flipFn);
+  document.getElementById('fcPrevBtn').addEventListener('click', () => { fcIndex = fcIndex > 0 ? fcIndex - 1 : fcList.length - 1; fcFlipped = false; renderFlashcard(); });
+  document.getElementById('fcNextBtn').addEventListener('click', () => { fcIndex = fcIndex < fcList.length - 1 ? fcIndex + 1 : 0; fcFlipped = false; renderFlashcard(); });
+  document.getElementById('fcMasterBtn').addEventListener('click', () => {
+    if (state.masteredCards[c.id]) delete state.masteredCards[c.id]; else state.masteredCards[c.id] = true;
+    saveState(); updateStats(); if (fcHideMastered) buildFcList(); renderFlashcard();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('view-flashcards').classList.contains('active') || !fcList.length) return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); fcFlipped = !fcFlipped; const el = document.getElementById('fcCardEl'); if (el) el.classList.toggle('flipped', fcFlipped); }
+  else if (e.code === 'ArrowRight') { fcIndex = fcIndex < fcList.length - 1 ? fcIndex + 1 : 0; fcFlipped = false; renderFlashcard(); }
+  else if (e.code === 'ArrowLeft') { fcIndex = fcIndex > 0 ? fcIndex - 1 : fcList.length - 1; fcFlipped = false; renderFlashcard(); }
+});
+
+// HK GUIDE
+let hkCat = 'all', hkQuery = '';
+document.getElementById('hkCategoryPills').addEventListener('click', (e) => {
+  const b = e.target.closest('.filter-pill'); if (!b) return;
+  hkCat = b.dataset.cat; document.querySelectorAll('#hkCategoryPills .filter-pill').forEach(x => x.classList.toggle('active', x === b)); renderHkTable();
+});
+document.getElementById('hkSearchInput').addEventListener('input', (e) => { hkQuery = e.target.value.trim().toLowerCase(); renderHkTable(); });
+function renderHkTable() {
+  const rows = HK_TERMS.filter(it => (hkCat === 'all' || it.cat === hkCat) && (!hkQuery || `${it.cat} ${it.hk} ${it.mainland} ${it.tip}`.toLowerCase().includes(hkQuery)));
+  document.getElementById('hkTableBody').innerHTML = rows.length ? rows.map(r => `<tr><td><span class="pill-tag pill-slate">${r.cat}</span></td><td><strong>${r.hk}</strong></td><td style="color:var(--primary);font-weight:700;">${r.mainland}</td><td>${r.tip}</td></tr>`).join('') : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-subtle);">无匹配条目</td></tr>`;
+}
+
+// INIT
+renderOverviewPaperTable();
+renderPlan();
+renderSubjectTabs();
+renderSubjectContent();
+buildQuizList();
+renderQuiz();
+buildFcList();
+renderFlashcard();
+renderHkTable();
+updateStats();
+</script>
+</body>
+</html>
