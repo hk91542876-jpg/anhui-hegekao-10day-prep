@@ -19,4 +19,5 @@
 
 - 版本一（Muse 加强版）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/1/
 - 版本二（Gemini 加强版）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/2/
+- 版本三（Claude 合并版，综合版本一和二）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/3/
 - 原版（10 天冲刺）：https://hk91542876-jpg.github.io/anhui-hegekao-10day-prep/
